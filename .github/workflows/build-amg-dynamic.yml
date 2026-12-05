@@ -96,8 +96,22 @@ jobs:
           assert cfg['groups']==old['groups']
           for a,b in zip(old['filters'],cfg['filters']):
               assert {k:v for k,v in a.items() if k!='imageURL'}=={k:v for k,v in b.items() if k!='imageURL'}
+          # Keep streaming platforms and broadcasters ahead of technical badges.
+          platform_ids = ["rg-iqiyi","rg-wetv","rg-youku","rg-mgtv","rg-bilibili","rg-migu","rg-nf","rg-dsnp","rg-amzn","rg-atvp","rg-hmax","rg-hulu","rg-pcok","rg-pmtp","rg-amcp","rg-itunes","rg-nowtv","rg-stan","rg-crave","rg-tubi","rg-pluto","rg-cr","rg-funi","rg-hidive","rg-vrv","rg-wakanim","rg-abema","rg-unext","rg-dmm","rg-fod","rg-gyao","rg-paravi","rg-lemino","rg-telasa","rg-niconico","rg-bandaich","rg-mubi","rg-britbox","rg-viaplay","rg-rakuten","rg-viki","rg-kocowa","rg-wavve","rg-tving","rg-laftel","rg-pptv","rg-letv","rg-sohu","rg-acfun","rg-bahamut","rg-kktv","rg-viu","rg-friday","rg-mytv","rg-hami","rg-litv","rg-catchplay","rg-elta","rg-anione","rg-dazn","rg-tver","rg-skyshowtime","rg-foxtel","rg-movistar","rg-hotstar","rg-zee5","rg-coupang","rg-globoplay","rg-cctv","rg-cwjdtv","rg-cetv","rg-hunantv","rg-zjtv","rg-jstv","rg-dragon","rg-btv","rg-sztv","rg-gdtv","rg-ahtv","rg-sdtv","rg-tjtv","rg-hbtv","rg-sctv","rg-henantv","rg-hainantv","rg-jxtv","rg-lntv","rg-hljtv","rg-cqtv","rg-setv","rg-yntv","rg-gztv","rg-gxtv","rg-sxtv","rg-gstv","rg-qhtv","rg-nxtv","rg-xjtv","rg-xztv","rg-nmtv","rg-jltv","rg-hebeitv","rg-shanxitv","rg-fjtv","rg-tvb","rg-jade","rg-pearl","rg-hoy","rg-viutv","rg-rthk","rg-ttv","rg-ctv","rg-cts","rg-ftv","rg-pts","rg-settv","rg-ettv","rg-gtv","rg-atx","rg-tokyomx","rg-nhk","rg-tvtokyo","rg-mbs","rg-wowow","rg-bs11","rg-kbs","rg-mbc","rg-sbs","rg-jtbc","rg-tvn","rg-mnet","rg-ocn","rg-ebs","rg-bbc","rg-itv","rg-ch4","rg-ch5","rg-sho","rg-starz","rg-sky","rg-fox","rg-tnt","rg-discovery","rg-natgeo","rg-history","rg-cnn","rg-zdf","rg-rtl","rg-arte","rg-espn","rg-youtube","rg-plex"]
+          by_id = {f['id']:f for f in cfg['filters']}
+          assert len(set(platform_ids)) == len(platform_ids)
+          studio = dict(next(g for g in cfg['groups'] if g['id']=='release-group'))
+          studio.update(id='platform',name='Platform')
+          cfg['groups'].insert(0,studio)
+          front = [by_id[x] for x in platform_ids]
+          for f in front:
+              assert f['groupId']=='release-group'
+              f['groupId']='platform'
+          cfg['filters'] = front + [f for f in cfg['filters'] if f['id'] not in set(platform_ids)]
+          assert len(cfg['filters'])==623 and len(cfg['groups'])==17
+          assert {f['id']:f['pattern'] for f in cfg['filters']} == {f['id']:f['pattern'] for f in old['filters']}
           Path('LiangYou-AmG-Dynamic.json').write_text(json.dumps(cfg,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-          print('Validated 623 looping GIFs, 623 unchanged filter rules, 16 groups.')
+          print('Validated 623 looping GIFs, 623 unchanged filter patterns, 17 groups, platforms first.')
           PY
       - name: Publish animated edition
         run: |
@@ -107,6 +121,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "Already up to date"
           else
-            git commit -m "Publish AmG Dynamic: 623 animated shine badges"
+            git commit -m "Publish AmG Dynamic: 623 animated shine badges, platforms first"
             git push origin HEAD:main
           fi
