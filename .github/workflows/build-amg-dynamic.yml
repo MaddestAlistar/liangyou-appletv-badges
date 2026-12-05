@@ -53,13 +53,12 @@ jobs:
               h = 100
               w = min(1250, max(1, round(im.width*h/im.height)))
               # Keep original proportions; use consistent glyph height wherever possible.
-              im.thumbnail((w,h), Image.Resampling.LANCZOS) if im.width>w and im.height>h else None
               scale = min(w/im.width, h/im.height)
               im = im.resize((max(1,round(im.width*scale)),max(1,round(im.height*scale))), Image.Resampling.LANCZOS)
               canvas = Image.new('RGBA',(im.width+20,im.height+20))
               canvas.paste(im,(10,10))
               a = np.array(canvas)
-              rgb = a[:,:,:3].astype(np.float32)
+              rgb = a[:,:,:3].astype(np.float32) * 0.87
               opaque = a[:,:,3] >= 100
               yy,xx = np.indices(opaque.shape,dtype=np.float32)
               pos = xx - 0.47*(yy-canvas.height/2)
