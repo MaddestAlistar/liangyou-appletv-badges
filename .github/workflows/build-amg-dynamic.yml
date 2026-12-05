@@ -1,0 +1,113 @@
+name: Build AmG animated badges
+on:
+  push:
+    paths:
+      - '.github/workflows/build-amg-dynamic.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: amg-dynamic
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Install image libraries
+        run: python -m pip install pillow numpy
+      - name: Build all animated GIF badges
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json, re, math
+          from pathlib import Path
+          from urllib.parse import unquote, urlsplit
+          import numpy as np
+          from PIL import Image
+          root = Path('.')
+          base = 'https://raw.githubusercontent.com/MaddestAlistar/liangyou-appletv-badges/main/'
+          old = json.loads(Path('LiangYou-AmG.json').read_text(encoding='utf-8'))
+          cfg = json.loads(json.dumps(old))
+          cfg.pop('effects', None)
+          assert len(cfg['filters']) == 623 and len(cfg['groups']) == 16
+          def palettize(rgb, mask):
+              p = Image.fromarray(rgb).quantize(colors=255, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
+              p.paste(255, mask=Image.fromarray(np.where(mask, 0, 255).astype(np.uint8)))
+              palette = p.getpalette()
+              p.putpalette((palette+[0]*768)[:768])
+              p.info['transparency'] = 255
+              return p
+          def make(src, dst):
+              im = Image.open(src).convert('RGBA')
+              a = np.array(im)
+              # Original static sweep peaks below alpha 64. Isolate opaque artwork.
+              mask = a[:,:,3] >= 64
+              ys, xs = np.where(mask)
+              assert len(xs), src
+              x0,x1,y0,y1 = int(xs.min()),int(xs.max())+1,int(ys.min()),int(ys.max())+1
+              a[:,:,3] = np.where(mask, a[:,:,3], 0)
+              im = Image.fromarray(a).crop((x0,y0,x1,y1))
+              h = 100
+              w = min(1250, max(1, round(im.width*h/im.height)))
+              # Keep original proportions; use consistent glyph height wherever possible.
+              im.thumbnail((w,h), Image.Resampling.LANCZOS) if im.width>w and im.height>h else None
+              scale = min(w/im.width, h/im.height)
+              im = im.resize((max(1,round(im.width*scale)),max(1,round(im.height*scale))), Image.Resampling.LANCZOS)
+              canvas = Image.new('RGBA',(im.width+20,im.height+20))
+              canvas.paste(im,(10,10))
+              a = np.array(canvas)
+              rgb = a[:,:,:3].astype(np.float32)
+              opaque = a[:,:,3] >= 100
+              yy,xx = np.indices(opaque.shape,dtype=np.float32)
+              pos = xx - 0.47*(yy-canvas.height/2)
+              lo,hi = float(pos.min()),float(pos.max())
+              sigma = max(8.0, min(55.0, canvas.width*0.12))
+              frames = []
+              for k in range(23):
+                  if k == 0 or k == 22:
+                      blend = np.zeros_like(pos)
+                  else:
+                      t = (k-1)/20
+                      center = lo-4*sigma + (hi-lo+8*sigma)*(0.5-0.5*math.cos(math.pi*t))
+                      blend = 0.88*np.exp(-0.5*((pos-center)/sigma)**2)
+                  out = np.clip(rgb+(255-rgb)*blend[:,:,None],0,255).astype(np.uint8)
+                  frames.append(palettize(out,opaque))
+              dst.parent.mkdir(parents=True,exist_ok=True)
+              frames[0].save(dst,save_all=True,append_images=frames[1:],duration=[700]+[100]*21+[1200],loop=0,transparency=255,disposal=2,optimize=False)
+              with Image.open(dst) as check:
+                  assert check.is_animated and check.n_frames>=3 and check.info.get('loop')==0, dst
+                  for n in range(check.n_frames):
+                      check.seek(n);check.load()
+          paths=set()
+          for f in cfg['filters']:
+              url=f['imageURL']
+              assert url.startswith(base),url
+              rel=Path(unquote(url[len(base):]))
+              assert rel.parts[:2]==('assets','morandi-v2') and rel.suffix=='.png',rel
+              dst=Path('assets/amg-dynamic').joinpath(*rel.parts[2:]).with_suffix('.gif')
+              assert dst not in paths and rel.is_file(),rel
+              make(rel,dst)
+              paths.add(dst)
+              f['imageURL']=base+dst.as_posix()
+              re.compile(f['pattern'])
+          assert len(paths)==623
+          assert cfg['groups']==old['groups']
+          for a,b in zip(old['filters'],cfg['filters']):
+              assert {k:v for k,v in a.items() if k!='imageURL'}=={k:v for k,v in b.items() if k!='imageURL'}
+          Path('LiangYou-AmG-Dynamic.json').write_text(json.dumps(cfg,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          print('Validated 623 looping GIFs, 623 unchanged filter rules, 16 groups.')
+          PY
+      - name: Publish animated edition
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add LiangYou-AmG-Dynamic.json assets/amg-dynamic
+          if git diff --cached --quiet; then
+            echo "Already up to date"
+          else
+            git commit -m "Publish AmG Dynamic: 623 animated shine badges"
+            git push origin HEAD:main
+          fi
