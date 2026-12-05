@@ -18,6 +18,9 @@ jobs:
           ref: main
       - name: Install image libraries
         run: python -m pip install pillow numpy
+        
+      - name: Install badge font
+        run: sudo apt-get update -qq && sudo apt-get install -y fonts-dejavu-core
       - name: Build all animated GIF badges
         shell: bash
         run: |
@@ -26,10 +29,10 @@ jobs:
           from pathlib import Path
           from urllib.parse import unquote, urlsplit
           import numpy as np
-          from PIL import Image
+          from PIL import Image, ImageDraw, ImageFont
           root = Path('.')
           base = 'https://raw.githubusercontent.com/MaddestAlistar/liangyou-appletv-badges/main/'
-          old = json.loads(Path('LiangYou-AmG.json').read_text(encoding='utf-8'))
+          old = json.loads(Path('LiangYou-Morandi.json').read_text(encoding='utf-8'))
           cfg = json.loads(json.dumps(old))
           cfg.pop('effects', None)
           assert len(cfg['filters']) == 623 and len(cfg['groups']) == 16
@@ -40,7 +43,7 @@ jobs:
               p.putpalette((palette+[0]*768)[:768])
               p.info['transparency'] = 255
               return p
-          def make(src, dst):
+          def make(src, dst, png, rule):
               im = Image.open(src).convert('RGBA')
               a = np.array(im)
               # Original static sweep peaks below alpha 64. Isolate opaque artwork.
@@ -50,16 +53,35 @@ jobs:
               x0,x1,y0,y1 = int(xs.min()),int(xs.max())+1,int(ys.min()),int(ys.max())+1
               a[:,:,3] = np.where(mask, a[:,:,3], 0)
               im = Image.fromarray(a).crop((x0,y0,x1,y1))
-              h = 100
-              w = min(1250, max(1, round(im.width*h/im.height)))
-              # Keep original proportions; use consistent glyph height wherever possible.
-              scale = min(w/im.width, h/im.height)
+              # Normalize artwork on a fixed 120px height canvas.
+              # Preserve brand logos; shorten only unusually wide technical text.
+              compact = {'a-dtshdma':'DTS-HD MA','a-dtshd':'DTS-HD','a-truehd':'TrueHD'}
+              if rule['id'] in compact and im.width/im.height > 6:
+                  color = tuple(int(x) for x in np.median(a[mask,:3],axis=0))
+                  font = ImageFont.truetype('DejaVuSans-Bold.ttf', 144)
+                  label = compact[rule['id']]
+                  bb = font.getbbox(label)
+                  im = Image.new('RGBA',(bb[2]-bb[0]+4,bb[3]-bb[1]+4))
+                  ImageDraw.Draw(im).text((2-bb[0],2-bb[1]),label,font=font,fill=color+(255,))
+              logo = rule['groupId'] in {'release-group','cn-brand','us-brand'}
+              h = 76 if logo else 78
+              max_w = 570 if logo else 530
+              scale = min(h/im.height, max_w/im.width)
               im = im.resize((max(1,round(im.width*scale)),max(1,round(im.height*scale))), Image.Resampling.LANCZOS)
-              canvas = Image.new('RGBA',(im.width+20,im.height+20))
-              canvas.paste(im,(10,10))
+              canvas = Image.new('RGBA',(im.width+24,120))
+              canvas.paste(im,(12,(120-im.height)//2))
               a = np.array(canvas)
-              rgb = a[:,:,:3].astype(np.float32) * 0.87
+              rgb = a[:,:,:3].astype(np.float32)
               opaque = a[:,:,3] >= 100
+              # Lift dark artwork on dark playback overlays while preserving its hue.
+              lum = rgb[:,:,0]*0.2126+rgb[:,:,1]*0.7152+rgb[:,:,2]*0.0722
+              lift = np.clip((130-lum)/225,0,0.49)
+              if not logo:
+                  rgb = rgb+(255-rgb)*lift[:,:,None]
+              rgb *= 0.90
+              a[:,:,:3] = np.clip(rgb,0,255).astype(np.uint8)
+              png.parent.mkdir(parents=True,exist_ok=True)
+              Image.fromarray(a).save(png,optimize=True)
               yy,xx = np.indices(opaque.shape,dtype=np.float32)
               pos = xx - 0.47*(yy-canvas.height/2)
               lo,hi = float(pos.min()),float(pos.max())
@@ -86,9 +108,10 @@ jobs:
               assert url.startswith(base),url
               rel=Path(unquote(url[len(base):]))
               assert rel.parts[:2]==('assets','morandi-v2') and rel.suffix=='.png',rel
-              dst=Path('assets/amg-dynamic').joinpath(*rel.parts[2:]).with_suffix('.gif')
+              dst=Path('assets/amg-dynamic-v2').joinpath(*rel.parts[2:]).with_suffix('.gif')
               assert dst not in paths and rel.is_file(),rel
-              make(rel,dst)
+              png=Path('assets/amg-polished').joinpath(*rel.parts[2:])
+              make(rel,dst,png,f)
               paths.add(dst)
               f['imageURL']=base+dst.as_posix()
               re.compile(f['pattern'])
@@ -111,16 +134,24 @@ jobs:
           assert len(cfg['filters'])==623 and len(cfg['groups'])==17
           assert {f['id']:f['pattern'] for f in cfg['filters']} == {f['id']:f['pattern'] for f in old['filters']}
           Path('LiangYou-AmG-Dynamic.json').write_text(json.dumps(cfg,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-          print('Validated 623 looping GIFs, 623 unchanged filter patterns, 17 groups, platforms first.')
+          static = json.loads(json.dumps(cfg))
+          if 'effects' in old:
+              static['effects'] = old['effects']
+          for f in static['filters']:
+              f['imageURL'] = f['imageURL'].replace('/amg-dynamic-v2/','/amg-polished/').removesuffix('.gif')+'.png'
+              assert Path(f['imageURL'][len(base):]).is_file()
+          Path('LiangYou-AmG.json').write_text(json.dumps(static,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          print('Validated 623 looping GIFs and 623 polished PNGs, unchanged filter patterns, 17 groups, platforms first.')
           PY
       - name: Publish animated edition
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add LiangYou-AmG-Dynamic.json assets/amg-dynamic
+          git add LiangYou-AmG-Dynamic.json LiangYou-AmG.json assets/amg-dynamic-v2 assets/amg-polished
           if git diff --cached --quiet; then
             echo "Already up to date"
           else
-            git commit -m "Publish AmG Dynamic: 623 animated shine badges, platforms first"
+            git commit -m "Polish AmG static and dynamic: consistent visual height, compact labels and improved contrast"
+            git pull --rebase origin main
             git push origin HEAD:main
           fi
