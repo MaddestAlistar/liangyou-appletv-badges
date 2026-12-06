@@ -1,0 +1,31 @@
+name: Build Fusion V13
+on:
+  push:
+    branches: [fusion-icon]
+    paths: ['build-v13.mjs', '.github/workflows/fusion-v13.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: fusion-icon
+      - uses: actions/checkout@v4
+        with:
+          ref: fusion-v5
+          path: v5-base
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Generate and validate
+        run: node build-v13.mjs v5-base
+      - name: Publish validated SVGs and JSON
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add badges.json badges-static.json v13
+          git diff --cached --quiet || git commit -m "Publish validated Fusion V13 badges"
+          git push origin HEAD:fusion-icon
