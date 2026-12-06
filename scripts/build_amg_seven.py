@@ -63,16 +63,16 @@ SHORT={'r-4k':'4K','r-8k':'8K','r-1080p':'1080P','r-720p':'720P','r-960p':'960P'
 @lru_cache(maxsize=None)
 def font(size):
     return ImageFont.truetype(FONT,size)
-def label(s,color=GOLD,height=34,mark=None):
+def label(s,color=GOLD,height=54,mark=None):
     f=font(54)
     b=f.getbbox(s)
     im=Image.new('RGBA',(b[2]-b[0]+4,b[3]-b[1]+4))
     ImageDraw.Draw(im).text((2-b[0],2-b[1]),s,font=f,fill=color+(255,))
     im=im.crop(im.getchannel('A').getbbox())
-    scale=min(height/im.height,300/im.width)
+    scale=min(height/im.height,330/im.width)
     im=im.resize((max(1,round(im.width*scale)),max(1,round(im.height*scale))),Image.Resampling.LANCZOS)
     # One small line pictogram on the key information, not an extra badge.
-    icon=30 if mark else 0
+    icon=36 if mark else 0
     canvas=Image.new('RGBA',(im.width+24+icon+(8 if mark else 0),120))
     x=12
     if mark:
@@ -104,7 +104,9 @@ def art(k):
     color=GOLD if k in PREMIUM else INK
     if k in SHORT:
         mark='screen' if k.startswith('r-') else 'audio' if k=='a-atmos' else 'disc' if k=='s-iso' else None
-        return label(SHORT[k],color,34,mark)
+        return label(SHORT[k],color,54,mark)
+    if g=='language' and f['name'].isascii():
+        return label(f['name'],INK,52)
     rel=Path('assets')/unquote(f['imageURL'].split('/assets/',1)[1])
     im=Image.open(rel).convert('RGBA')
     alpha=im.getchannel('A')
@@ -116,36 +118,84 @@ def art(k):
     keep=g in ('platform','cn-brand','us-brand','language')
     if not keep:
         ink=Image.new('RGBA',im.size,color+(255,));ink.putalpha(im.getchannel('A'));im=ink
-    h=37 if g in ('platform','cn-brand','us-brand') else 34
-    scale=min(h/im.height,260/im.width)
+    h=60 if g in ('platform','cn-brand','us-brand') else 52
+    scale=min(h/im.height,290/im.width)
     im=im.resize((max(1,round(im.width*scale)),max(1,round(im.height*scale))),Image.Resampling.LANCZOS)
     canvas=Image.new('RGBA',(im.width+24,120))
     canvas.alpha_composite(im,(12,(120-im.height)//2))
+    # Add the actual name only to icon-like platform marks; don't duplicate wordmarks.
+    if g=='platform' and im.width/im.height<1.55 and f['name'].isascii() and len(f['name'])<=14:
+        canvas=horizontal([canvas,label(f['name'],INK,45)],separator=False)
     return canvas
-def horizontal(ims):
+def horizontal(ims,separator=True):
     if len(ims)==1:return ims[0].copy()
     im=Image.new('RGBA',(sum(x.width for x in ims)+4*(len(ims)-1),120))
     d=ImageDraw.Draw(im);x=0
     for i,a in enumerate(ims):
         im.alpha_composite(a,(x,(120-a.height)//2));x+=a.width
         if i<len(ims)-1:
-            d.line((x+1,37,x+1,83),fill=(137,143,151,135),width=2);x+=4
+            if separator:d.line((x+1,34,x+1,86),fill=(181,196,213,145),width=2)
+            x+=4
     return im
 def stacked(ims):
     parts=[]
     for a in ims:
         a=a.crop(a.getchannel('A').getbbox())
-        scale=min(27/a.height,220/a.width)
+        scale=min(36/a.height,280/a.width)
         a=a.resize((max(1,round(a.width*scale)),max(1,round(a.height*scale))),Image.Resampling.LANCZOS)
         parts.append(a)
     im=Image.new('RGBA',(max(a.width for a in parts)+28,120))
     d=ImageDraw.Draw(im)
     for i,a in enumerate(parts):
-        im.alpha_composite(a,((im.width-a.width)//2,23+47*i+(27-a.height)//2))
-    d.line((13,59,im.width-14,59),fill=(137,143,151,160),width=2)
+        im.alpha_composite(a,((im.width-a.width)//2,18+48*i+(36-a.height)//2))
+    d.line((13,59,im.width-14,59),fill=(181,196,213,145),width=2)
     return im
+def glass_capsule(im,key):
+    # One glass panel per matched combination, not one panel per constituent.
+    # The actual ink is enlarged from 34 to 54px on the fixed 120px canvas.
+    # Preserve its proportions; shrink only unusually wide combinations.
+    if im.width>790:
+        scale=790/im.width
+        im=im.resize((790,max(1,round(im.height*scale))),Image.Resampling.LANCZOS)
+    content=im
+    emblem='bolt' if 'fps-120' in key else 'channels' if 'ch-714' in key else None
+    extra=30 if emblem else 0
+    w=max(112,content.width+24+extra)
+    h=120
+    # Rounded, blue-gray glass, with an opaque-enough base for GIF first-frame fallback.
+    box=(3,8,w-4,112)
+    mask=Image.new('L',(w,h),0)
+    ImageDraw.Draw(mask).rounded_rectangle(box,radius=22,fill=255)
+    yy,xx=np.indices((h,w),dtype=np.float32)
+    t=np.clip((yy-8)/104,0,1)
+    highlight=np.exp(-((xx/w-.18)**2/.16+(yy/120-.12)**2/.22))
+    top=np.array([55,75,98],dtype=np.float32)
+    bottom=np.array([24,34,48],dtype=np.float32)
+    rgb=top[None,None,:]*(1-t[:,:,None])+bottom[None,None,:]*t[:,:,None]
+    rgb=rgb+highlight[:,:,None]*np.array([14,17,20])
+    rgba=np.empty((h,w,4),np.uint8)
+    rgba[:,:,:3]=np.clip(rgb,0,255).astype(np.uint8)
+    rgba[:,:,3]=(np.asarray(mask,dtype=np.float32)*.93).astype(np.uint8)
+    canvas=Image.fromarray(rgba,'RGBA')
+    d=ImageDraw.Draw(canvas)
+    d.rounded_rectangle(box,radius=22,outline=(181,201,222,225),width=2)
+    d.rounded_rectangle((6,11,w-7,109),radius=19,outline=(111,139,166,115),width=1)
+    d.line((27,12,w-28,12),fill=(221,234,247,145),width=2)
+    canvas.alpha_composite(content,((w-extra-content.width)//2,(h-content.height)//2))
+    if emblem:
+        d=ImageDraw.Draw(canvas)
+        x=w-25;y=23
+        d.ellipse((x-17,y-17,x+17,y+17),fill=(31,40,52,255),outline=GOLD+(255,),width=2)
+        if emblem=='bolt':
+            d.polygon([(x+2,y-12),(x-9,y+2),(x-1,y+2),(x-4,y+12),(x+10,y-4),(x+2,y-4)],fill=GOLD+(255,))
+        else:
+            d.arc((x-10,y-11,x+10,y+10),180,360,fill=GOLD+(255,),width=3)
+            d.rounded_rectangle((x-12,y-1,x-6,y+9),radius=2,fill=GOLD+(255,))
+            d.rounded_rectangle((x+6,y-1,x+12,y+9),radius=2,fill=GOLD+(255,))
+    return canvas
 def save_art(im,group,key):
-    dest=Path('assets/amg-seven-compact')/group/(key+'.png')
+    im=glass_capsule(im,key)
+    dest=Path('assets/amg-seven-glass')/group/(key+'.png')
     dest.parent.mkdir(parents=True,exist_ok=True)
     assert im.height==120 and im.width>0 and im.getchannel('A').getbbox(),key
     im.save(dest,optimize=True)
@@ -155,7 +205,7 @@ def save_art(im,group,key):
 # Platform images are rendered after make_gif has been defined.
 def make_gif(im,path):
     a=np.asarray(im)
-    rgb=a[:,:,:3].astype(np.float32)*.88
+    rgb=a[:,:,:3].astype(np.float32)
     mask=a[:,:,3]>=100
     yy,xx=np.indices(mask.shape,dtype=np.float32)
     pos=xx-.47*(yy-im.height/2)
@@ -163,7 +213,7 @@ def make_gif(im,path):
     frames=[]
     for k in range(14):
         center=pos.min()-3*sigma+(pos.max()-pos.min()+6*sigma)*k/13
-        blend=.9*np.exp(-.5*((pos-center)/sigma)**2)
+        blend=.27*np.exp(-.5*((pos-center)/sigma)**2)
         arr=np.clip(rgb+(255-rgb)*blend[:,:,None],0,255).astype(np.uint8)
         p=Image.fromarray(arr).quantize(colors=255,method=Image.Quantize.MEDIANCUT,dither=Image.Dither.NONE)
         p.paste(255,mask=Image.fromarray(np.where(mask,0,255).astype(np.uint8)))
@@ -184,15 +234,15 @@ def add(group,axes,values,variant='',extra=''):
     if group=='picture' and 'r-4k' in ids:
         for k,t in [('v-dv','4K DV'),('v-hdr10p','4K HDR10+'),('v-hdr10','4K HDR')]:
             if k in ids:
-                fused=label(t,GOLD,34,'screen');images=[fused]+[art(v) for v in ids if v not in ('r-4k',k)];break
+                fused=label(t,GOLD,54,'screen');images=[fused]+[art(v) for v in ids if v not in ('r-4k',k)];break
     if group=='audio' and variant=='dual':
-        fused=label('DV + ATMOS',GOLD,34,'audio')
+        fused=label('DV + ATMOS',GOLD,54,'audio')
         images=[fused]+[art(k) for k in ids if k!='a-atmos']
         names=['双杜比']+[by[k]['name'] for k in ids if k!='a-atmos']
     elif group=='audio' and 'a-atmos' in ids and 'ch-714' in ids:
-        fused=stacked([label('Atmos',GOLD,34,'audio'),label('7.1.4',INK)])
+        fused=stacked([label('Atmos',GOLD,54,'audio'),label('7.1.4',INK)])
         images=[fused]
-    if len(images)==2 and group in ('audio','stack') and fused is None and all(a.width<=250 for a in images):
+    if len(images)==2 and group in ('audio','stack') and fused is None and (group=='stack' or all(a.width<=190 for a in images)):
         im=stacked(images)
     else:im=horizontal(images)
     url,gif=save_art(im,group,key)
