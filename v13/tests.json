@@ -1,0 +1,160 @@
+[
+  {
+    "input": "4K HDR10 WEB-DL DTS-HD MA 5.1 HEVC",
+    "expected": [
+      "pic-4k-hdr10",
+      "pic-any-any-webdl",
+      "aud-dtsma-51",
+      "codec-hevc-any"
+    ],
+    "actual": [
+      "pic-4k-hdr10",
+      "pic-any-any-webdl",
+      "aud-dtsma-51",
+      "codec-hevc-any"
+    ],
+    "pass": true
+  },
+  {
+    "input": "4K DV REMUX DTS-HD MA 5.1 HEVC",
+    "expected": [
+      "pic-4k-dv",
+      "pic-any-any-remux",
+      "aud-dtsma-51",
+      "codec-hevc-any"
+    ],
+    "actual": [
+      "pic-4k-dv",
+      "pic-any-any-remux",
+      "aud-dtsma-51",
+      "codec-hevc-any"
+    ],
+    "pass": true
+  },
+  {
+    "input": "4K DV P8 ATMOS REMUX HEVC 10BIT 7.1",
+    "expected": [
+      "pic-4k-p8-dual",
+      "pic-any-any-remux",
+      "aud-dual-71",
+      "codec-hevc-10"
+    ],
+    "actual": [
+      "pic-4k-p8-dual",
+      "pic-any-any-remux",
+      "aud-dual-71",
+      "codec-hevc-10"
+    ],
+    "pass": true
+  },
+  {
+    "input": "4K HDR10+ HDR10 WEB-DL AAC 2.0 AV1",
+    "expected": [
+      "pic-4k-hdr10p",
+      "pic-any-any-webdl",
+      "aud-aac-20",
+      "codec-av1-any"
+    ],
+    "actual": [
+      "pic-4k-hdr10p",
+      "pic-any-any-webdl",
+      "aud-aac-20",
+      "codec-av1-any"
+    ],
+    "pass": true
+  },
+  {
+    "input": "1080p WEB-DL AVC AAC 2.0 国语 简中",
+    "expected": [
+      "pic-1080-any",
+      "pic-any-any-webdl",
+      "aud-aac-20",
+      "codec-avc-any",
+      "lang-cn",
+      "sub-cn"
+    ],
+    "actual": [
+      "pic-1080-any",
+      "pic-any-any-webdl",
+      "aud-aac-20",
+      "codec-avc-any",
+      "lang-cn",
+      "sub-cn"
+    ],
+    "pass": true
+  },
+  {
+    "input": "HEVC",
+    "expected": [
+      "codec-hevc-any"
+    ],
+    "actual": [
+      "codec-hevc-any"
+    ],
+    "pass": true
+  },
+  {
+    "input": "HDR10",
+    "expected": [
+      "pic-any-hdr10"
+    ],
+    "actual": [
+      "pic-any-hdr10"
+    ],
+    "pass": true
+  },
+  {
+    "input": "4K",
+    "expected": [
+      "pic-4k-any"
+    ],
+    "actual": [
+      "pic-4k-any"
+    ],
+    "pass": true
+  },
+  {
+    "input": "DTS-HD MA",
+    "expected": [
+      "aud-dtsma-any"
+    ],
+    "actual": [
+      "aud-dtsma-any"
+    ],
+    "pass": true
+  },
+  {
+    "input": "4K Atmos false HEVC",
+    "expected": [
+      "pic-4k-any",
+      "codec-hevc-any"
+    ],
+    "actual": [
+      "pic-4k-any",
+      "codec-hevc-any"
+    ],
+    "pass": true
+  },
+  {
+    "input": "Netflix 4K HDR10 WEB-DL HEVC 60fps",
+    "expected": [
+      "pic-4k-hdr10",
+      "pic-any-any-webdl",
+      "codec-hevc-any",
+      "fps-60"
+    ],
+    "actual": [
+      "pic-4k-hdr10",
+      "pic-any-any-webdl",
+      "codec-hevc-any",
+      "fps-60"
+    ],
+    "pass": true
+  },
+  {
+    "input": "nothing",
+    "expected": [],
+    "actual": [],
+    "pass": true
+  }
+]
