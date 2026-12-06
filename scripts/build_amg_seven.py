@@ -30,10 +30,15 @@ def look(k): return r'(?=[\s\S]*(?:'+raw[k]+r'))'
 def absent(keys):
     return r'(?![\s\S]*(?:'+'|'.join('(?:'+raw[k]+')' for k in keys)+r'))' if keys else ''
 def choice(axis,k):
+    # The picture vision axis uses the positive DV predicate for priority.
+    # If DV is fused into audio, allow an empty picture vision slot instead.
+    if axis is picture[1]:
+        if k is None:
+            return '(?:'+absent(axis)+'|'+dual_yes+')'
+        if k=='v-dv':
+            return look(k)+absent(axis[:axis.index(k)])+dual_no
     return absent(axis) if k is None else look(k)+absent(axis[:axis.index(k)])
 def pattern(axes,values,extra=''):
-    if 'v-hdr10p' in values or 'v-hdr10' in values or 'v-hdrvivid' in values or 'v-hlg' in values or 'v-hdr' in values:
-        extra += dual_no
     p='(?i)^'+extra+''.join(choice(a,k) for a,k in zip(axes,values))+r'[\s\S]*$'
     assert len(p.encode())<=4095, (values,len(p.encode()))
     re.compile(p)
@@ -42,7 +47,6 @@ def pattern(axes,values,extra=''):
 # Preserve 4K DV as the preferred picture fusion. Never invent an 8K P7 fusion.
 dv_raw=raw['v-dv']
 dual=r'^'+look('v-dv')+look('a-atmos')+absent(['r-4k','dvp7','dvp8','dvp5'])+r'[\s\S]*$'
-raw['v-dv']=r'^(?!'+dual+r')(?=[\s\S]*(?:'+dv_raw+r'))[\s\S]*$'
 dual_yes=r'(?='+dual+r')'
 dual_no=r'(?!'+dual+r')'
 # 7 group order; original platform/release identifiers and patterns remain usable.
@@ -56,7 +60,7 @@ def art(k):
     rel=Path('assets')/unquote(url.split('/assets/',1)[1])
     return Image.open(rel).convert('RGBA')
 def label(s,color=(233,194,114)):
-    font=ImageFont.truetype('DejaVuSans-Bold.ttf',62)
+    font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',62)
     b=font.getbbox(s)
     im=Image.new('RGBA',(b[2]-b[0]+32,120))
     ImageDraw.Draw(im).text((16-b[0],(120-(b[3]-b[1]))//2-b[1]),s,font=font,fill=color+(255,))
@@ -159,12 +163,14 @@ cases=[
  ('8K DV P7 ISO 12Bit Atmos 7.1.4 国语 简中 IMAX Criterion 120FPS 超高码率',{'picture':('r-8k','dvp7','s-iso','bd-12'),'audio':('a-atmos','ch-714'),'details':('v-imax','ed-cc'),'stack':('fps-120','br-uhigh'),'language':('lang-cn','sub-cn')}),
  ('SDR.H.264.HEVC.8Bit.24FPS.中码率',{}),
  ('1080p.WEB-DL',{'picture':('r-1080p',None,'s-webdl',None)})]
+cases.append(('1080p DV HDR10 Atmos 5.1 WEB-DL',{'picture':('r-1080p',None,'s-webdl',None),'audio':('a-atmos','ch-51')}))
 for s,expected in cases:
     for g in compiled:
         matches=[(v,t) for v,t,p in compiled[g] if p.search(s)]
         assert len(matches)<=1,(s,g,matches)
         if g in expected:assert matches and matches[0][0]==expected[g],(s,g,matches,expected[g])
     if s.startswith('SDR.'):assert not any(p.search(s) for items in compiled.values() for _,_,p in items)
+print('Pre-render validation passed:',len(specs),'combination rules; maximum UTF-8 bytes:',max(len(p.pattern.encode()) for rows in compiled.values() for _,_,p in rows),flush=True)
 # Rendering is deterministic; existing V2 and original images are untouched.
 for g,axes,vals,variant,extra in specs:add(g,axes,vals,variant,extra)
 # Secondary unsupported resolutions remain available as a sparse picture fallback
