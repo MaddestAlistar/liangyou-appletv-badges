@@ -1,5 +1,6 @@
-# LiangYou Fusion V2 · Glass
+# LiangYou Fusion V3 · Signature Glass
 
-252 independent SVG assets; 235 match rules; seven existing groups. Compact adaptive width, unified 80-unit height, solid vector lettering, one-line metadata wherever possible, translucent capsule, selected gold accents, static display for maximum compatibility. Independent from fusion-svg. Profiles P5/P7/P8 prioritized. Rules based on the prior Fusion release, not an exact reproduction of the original ZIP. App display size depends on host renderer.
+258 matching rules. 184 redesigned picture, audio, codec, dubbing and subtitle badges. 47 premium SVGs with a 5.6 second clipped SMIL sweep; static fallback included. Subtitle fallback uses spare group when no dubbing/subtitle fusion matches. Requires filename or available metadata; does not inspect tracks. Existing versions unchanged.
 
-Import: https://raw.githubusercontent.com/MaddestAlistar/liangyou-appletv-badges/fusion-v2/badges.json
+Animated: https://raw.githubusercontent.com/MaddestAlistar/liangyou-appletv-badges/fusion-v3/badges.json
+Static: https://raw.githubusercontent.com/MaddestAlistar/liangyou-appletv-badges/fusion-v3/badges-static.json
