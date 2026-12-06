@@ -49,39 +49,110 @@ dv_raw=raw['v-dv']
 dual=r'^'+look('v-dv')+look('a-atmos')+absent(['r-4k','dvp7','dvp8','dvp5'])+r'[\s\S]*$'
 dual_yes=r'(?='+dual+r')'
 dual_no=r'(?!'+dual+r')'
-# 7 group order; original platform/release identifiers and patterns remain usable.
-for f in src['filters']:
-    if f['groupId'] in ('platform','release-group','cn-brand','us-brand') and f['id']!='rg-fgt':
-        item=copy.deepcopy(f);item['groupId']='platform'
-        rules['platform'].append((item,animated[f['id']]['imageURL']))
+# Compact 120px canvas; at 56px display height the text is about 14-17px.
+# Keep logos colored, use off-white ink and restrained champagne for technical tiers.
+INK=(228,232,237)
+GOLD=(223,193,130)
+FONT='/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
+PREMIUM={'r-4k','r-8k','v-dv','dvp5','dvp7','dvp8','v-hdr10p','a-atmos','a-truehd','a-dtsx','ch-714','fps-120','br-uhigh'}
+SHORT={'r-4k':'4K','r-8k':'8K','r-1080p':'1080P','r-720p':'720P','r-960p':'960P','r-576p':'576P','r-540p':'540P','r-480p':'480P',
+'v-dv':'DV','dvp5':'DV P5','dvp7':'DV P7','dvp8':'DV P8','v-hdr10p':'HDR10+','v-hdr10':'HDR10','v-hdrvivid':'HDR Vivid','v-hlg':'HLG','v-hdr':'HDR',
+'s-iso':'ISO','s-remux':'REMUX','s-uhdbd':'UHD BD','s-bluray':'Blu-ray','s-webdl':'WEB-DL','s-webrip':'WEBRip','s-hdtv':'HDTV','bd-12':'12Bit','bd-10':'10Bit',
+'a-atmos':'Atmos','a-truehd':'TrueHD','a-dtsx':'DTS:X','a-dtshdma':'DTS-HD MA','a-dtshd':'DTS-HD','a-lpcm':'LPCM','a-flac':'FLAC','a-ddp':'DD+','a-dts':'DTS','a-dd':'DD','a-aac':'AAC',
+'ch-714':'7.1.4','ch-514':'5.1.4','ch-512':'5.1.2','ch-71':'7.1','ch-51':'5.1','v-imaxe':'IMAX Enhanced','v-imax':'IMAX','ed-cc':'CC','c-av1':'AV1','c-vvc':'VVC','fps-60':'60FPS','fps-120':'120FPS'}
+@lru_cache(maxsize=None)
+def font(size):
+    return ImageFont.truetype(FONT,size)
+def label(s,color=GOLD,height=34,mark=None):
+    f=font(54)
+    b=f.getbbox(s)
+    im=Image.new('RGBA',(b[2]-b[0]+4,b[3]-b[1]+4))
+    ImageDraw.Draw(im).text((2-b[0],2-b[1]),s,font=f,fill=color+(255,))
+    im=im.crop(im.getchannel('A').getbbox())
+    scale=min(height/im.height,300/im.width)
+    im=im.resize((max(1,round(im.width*scale)),max(1,round(im.height*scale))),Image.Resampling.LANCZOS)
+    # One small line pictogram on the key information, not an extra badge.
+    icon=30 if mark else 0
+    canvas=Image.new('RGBA',(im.width+24+icon+(8 if mark else 0),120))
+    x=12
+    if mark:
+        d=ImageDraw.Draw(canvas)
+        col=color+(255,)
+        y=45
+        if mark=='screen':
+            d.rounded_rectangle((x,y,x+28,y+23),radius=3,outline=col,width=3)
+            d.line((x+10,y+27,x+19,y+27),fill=col,width=3)
+            d.line((x+9,y+3,x+9,y+20),fill=col,width=2)
+            d.line((x+19,y+3,x+19,y+20),fill=col,width=2)
+        elif mark=='audio':
+            for off,h in [(0,13),(8,24),(16,19),(24,9)]:
+                d.rounded_rectangle((x+off,y+27-h,x+off+4,y+27),radius=1,fill=col)
+        elif mark=='disc':
+            d.ellipse((x,y,x+28,y+28),outline=col,width=3)
+            d.ellipse((x+11,y+11,x+17,y+17),outline=col,width=2)
+        elif mark=='hdr':
+            d.arc((x+4,y+2,x+25,y+24),180,360,fill=col,width=3)
+            d.line((x,y+20,x+29,y+20),fill=col,width=3)
+            d.line((x+14,y,x+14,y+5),fill=col,width=2)
+        x+=38
+    canvas.alpha_composite(im,(x,(120-im.height)//2))
+    return canvas
 @lru_cache(maxsize=None)
 def art(k):
-    url=by[k]['imageURL']
-    rel=Path('assets')/unquote(url.split('/assets/',1)[1])
-    return Image.open(rel).convert('RGBA')
-def label(s,color=(233,194,114)):
-    font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',62)
-    b=font.getbbox(s)
-    im=Image.new('RGBA',(b[2]-b[0]+32,120))
-    ImageDraw.Draw(im).text((16-b[0],(120-(b[3]-b[1]))//2-b[1]),s,font=font,fill=color+(255,))
-    return im
+    f=by[k]
+    g=f['groupId']
+    color=GOLD if k in PREMIUM else INK
+    if k in SHORT:
+        mark='screen' if k.startswith('r-') else 'audio' if k=='a-atmos' else 'disc' if k=='s-iso' else None
+        return label(SHORT[k],color,34,mark)
+    rel=Path('assets')/unquote(f['imageURL'].split('/assets/',1)[1])
+    im=Image.open(rel).convert('RGBA')
+    alpha=im.getchannel('A')
+    bb=alpha.point(lambda x:255 if x>=100 else 0).getbbox() or alpha.getbbox()
+    if bb is None:raise ValueError('Empty badge: '+k)
+    im=im.crop(bb)
+    # Actual streaming platform logos keep their original colors. Release names
+    # and ordinary technology use neutral white rather than rainbow text.
+    keep=g in ('platform','cn-brand','us-brand','language')
+    if not keep:
+        ink=Image.new('RGBA',im.size,color+(255,));ink.putalpha(im.getchannel('A'));im=ink
+    h=37 if g in ('platform','cn-brand','us-brand') else 34
+    scale=min(h/im.height,260/im.width)
+    im=im.resize((max(1,round(im.width*scale)),max(1,round(im.height*scale))),Image.Resampling.LANCZOS)
+    canvas=Image.new('RGBA',(im.width+24,120))
+    canvas.alpha_composite(im,(12,(120-im.height)//2))
+    return canvas
 def horizontal(ims):
-    im=Image.new('RGBA',(sum(x.width for x in ims)+8*(len(ims)-1),120))
-    x=0
-    for a in ims:
-        im.alpha_composite(a,(x,(120-a.height)//2));x+=a.width+8
+    if len(ims)==1:return ims[0].copy()
+    im=Image.new('RGBA',(sum(x.width for x in ims)+4*(len(ims)-1),120))
+    d=ImageDraw.Draw(im);x=0
+    for i,a in enumerate(ims):
+        im.alpha_composite(a,(x,(120-a.height)//2));x+=a.width
+        if i<len(ims)-1:
+            d.line((x+1,37,x+1,83),fill=(137,143,151,135),width=2);x+=4
     return im
 def stacked(ims):
     parts=[]
     for a in ims:
         a=a.crop(a.getchannel('A').getbbox())
-        scale=min(49/a.height,300/a.width)
+        scale=min(27/a.height,220/a.width)
         a=a.resize((max(1,round(a.width*scale)),max(1,round(a.height*scale))),Image.Resampling.LANCZOS)
         parts.append(a)
-    im=Image.new('RGBA',(max(a.width for a in parts)+24,120))
+    im=Image.new('RGBA',(max(a.width for a in parts)+28,120))
+    d=ImageDraw.Draw(im)
     for i,a in enumerate(parts):
-        im.alpha_composite(a,((im.width-a.width)//2,8+55*i+(49-a.height)//2))
+        im.alpha_composite(a,((im.width-a.width)//2,23+47*i+(27-a.height)//2))
+    d.line((13,59,im.width-14,59),fill=(137,143,151,160),width=2)
     return im
+def save_art(im,group,key):
+    dest=Path('assets/amg-seven-compact')/group/(key+'.png')
+    dest.parent.mkdir(parents=True,exist_ok=True)
+    assert im.height==120 and im.width>0 and im.getchannel('A').getbbox(),key
+    im.save(dest,optimize=True)
+    gifpath=dest.with_suffix('.gif')
+    make_gif(im,gifpath)
+    return base+dest.as_posix(),base+gifpath.as_posix()
+# Platform images are rendered after make_gif has been defined.
 def make_gif(im,path):
     a=np.asarray(im)
     rgb=a[:,:,:3].astype(np.float32)*.88
@@ -113,26 +184,18 @@ def add(group,axes,values,variant='',extra=''):
     if group=='picture' and 'r-4k' in ids:
         for k,t in [('v-dv','4K DV'),('v-hdr10p','4K HDR10+'),('v-hdr10','4K HDR')]:
             if k in ids:
-                fused=label(t);images=[fused]+[art(v) for v in ids if v not in ('r-4k',k)];break
+                fused=label(t,GOLD,34,'screen');images=[fused]+[art(v) for v in ids if v not in ('r-4k',k)];break
     if group=='audio' and variant=='dual':
-        fused=label('DV + ATMOS')
+        fused=label('DV + ATMOS',GOLD,34,'audio')
         images=[fused]+[art(k) for k in ids if k!='a-atmos']
         names=['双杜比']+[by[k]['name'] for k in ids if k!='a-atmos']
     elif group=='audio' and 'a-atmos' in ids and 'ch-714' in ids:
-        fused=stacked([label('ATMOS'),label('7.1.4')])
+        fused=stacked([label('Atmos',GOLD,34,'audio'),label('7.1.4',INK)])
         images=[fused]
-    if len(ids)==1 and fused is None:
-        url=by[ids[0]]['imageURL'];gif=animated[ids[0]]['imageURL']
-    else:
-        if len(images)==2 and group in ('audio','stack') and fused is None and all(a.width/a.height<=3.3 for a in images):
-            im=stacked(images)
-        else:im=horizontal(images)
-        dest=Path('assets/amg-seven-v1')/group/(key+'.png')
-        dest.parent.mkdir(parents=True,exist_ok=True)
-        im.save(dest,optimize=True)
-        gifpath=dest.with_suffix('.gif')
-        make_gif(im,gifpath)
-        url=base+dest.as_posix();gif=base+gifpath.as_posix()
+    if len(images)==2 and group in ('audio','stack') and fused is None and all(a.width<=250 for a in images):
+        im=stacked(images)
+    else:im=horizontal(images)
+    url,gif=save_art(im,group,key)
     f=dict(id=key,groupId=group,name=' · '.join(names),pattern=p,imageURL=url,tagColor='#00000000',borderColor='#00000000',textColor='#00000000',tagStyle='filled',isEnabled=True,type='filter')
     rules[group].append((f,gif))
 picture=[
@@ -172,6 +235,11 @@ for s,expected in cases:
     if s.startswith('SDR.'):assert not any(p.search(s) for items in compiled.values() for _,_,p in items)
 print('Pre-render validation passed:',len(specs),'combination rules; maximum UTF-8 bytes:',max(len(p.pattern.encode()) for rows in compiled.values() for _,_,p in rows),flush=True)
 # Rendering is deterministic; existing V2 and original images are untouched.
+for f in src['filters']:
+    if f['groupId'] in ('platform','release-group','cn-brand','us-brand') and f['id']!='rg-fgt':
+        item=copy.deepcopy(f);item['groupId']='platform'
+        item['imageURL'],gif=save_art(art(f['id']),'platform',f['id'])
+        rules['platform'].append((item,gif))
 for g,axes,vals,variant,extra in specs:add(g,axes,vals,variant,extra)
 # Secondary unsupported resolutions remain available as a sparse picture fallback
 # only if no common picture field is recognized.
@@ -180,7 +248,8 @@ for k in ['r-960p','r-576p','r-540p','r-480p']:
     assert len(p.encode())<=4095
     re.compile(p)
     f=copy.deepcopy(by[k]);f.update(id='seven-picture-'+k,groupId='picture',pattern=p)
-    rules['picture'].append((f,animated[k]['imageURL']))
+    f['imageURL'],gif=save_art(art(k),'picture',f['id'])
+    rules['picture'].append((f,gif))
 pairs=[p for g in groupids for p in rules[g]]
 assert len({f['id'] for f,_ in pairs})==len(pairs)
 assert all(len(f['pattern'].encode())<=4095 for f,_ in pairs)
@@ -194,6 +263,10 @@ for isdynamic in (False,True):
         filters.append(f)
     cfg={'groups':groups,'filters':filters}
     out=Path('LiangYou-AmG-Seven'+('-Dynamic' if isdynamic else '')+'.json')
+    previous=json.loads(out.read_text(encoding='utf-8'))
+    assert previous['groups']==groups
+    assert len(previous['filters'])==len(filters)==2109
+    assert [{k:v for k,v in f.items() if k!='imageURL'} for f in previous['filters']]==[{k:v for k,v in f.items() if k!='imageURL'} for f in filters], 'Unexpected rule change'
     out.write_text(json.dumps(cfg,ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf-8')
     print(out,len(filters),out.stat().st_size)
 print('Groups:',{g:len(rules[g]) for g in groupids},'tests passed:',len(cases))
