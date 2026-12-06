@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="302" height="80" viewBox="0 0 302 80" preserveAspectRatio="xMidYMid meet"><title>JP AUDIO</title><defs><linearGradient id="v13bg" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#41474f"/><stop offset=".44" stop-color="#292e36"/><stop offset="1" stop-color="#191c22"/></linearGradient><linearGradient id="v13rim" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#c9d0da"/><stop offset=".42" stop-color="#6c7684"/><stop offset="1" stop-color="#c9d0da"/></linearGradient><linearGradient id="v13shine"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#c9d0da" stop-opacity=".42"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="v13clip"><rect x="3" y="3" width="296" height="74" rx="30"/></clipPath></defs><defs><linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a6a2a"/><stop offset=".3" stop-color="#c9a86a"/><stop offset=".5" stop-color="#f0d896"/><stop offset=".7" stop-color="#c9a86a"/><stop offset="1" stop-color="#8a6a2a"/></linearGradient></defs><style>
+.br{animation:br 2.2s ease-in-out infinite}
+.fz,.fz *{animation:none!important}
+.a-spin,.src-rot,.dts-rot{transform-box:fill-box;transform-origin:center;animation:gspin 2.2s ease-in-out infinite}
+.rspin{transform-box:fill-box;transform-origin:center;animation:gspin 2.2s ease-in-out infinite}
+.rspin-r{transform-box:fill-box;transform-origin:center;animation:gspinr 2.2s ease-in-out infinite}
+.a-needle{transform-box:fill-box;transform-origin:50% 88%;animation:gneedle 2.2s ease-in-out infinite}
+.gneedle{transform-box:fill-box;transform-origin:0% 100%;animation:gneedle 2.2s ease-in-out infinite}
+.a-eq{transform-box:fill-box;transform-origin:50% 100%;animation:geqb 2.2s ease-in-out infinite}
+.eqbar{transform-box:fill-box;transform-origin:50% 100%;animation:geqb 2.2s ease-in-out infinite}
+.a-wave{stroke-dasharray:5 3;animation:gwave 2.2s linear infinite}
+.cb-wave{animation:gcbWave 2.2s ease-in-out infinite}
+.a-pulse{transform-box:fill-box;transform-origin:center;animation:gpulse 2.2s ease-in-out infinite}
+.cb-pupil,.cb-core,.cb-gem{transform-box:fill-box;transform-origin:center;animation:gpulse 2.2s ease-in-out infinite}
+.pix rect{animation:gpix 2.2s ease-in-out infinite}
+.pxc{animation:gpix 2.2s ease-in-out infinite}
+.hdr-sun{transform-box:fill-box;transform-origin:center;animation:ghdrSun 2.2s ease-in-out infinite}
+.rband{animation:gramp 2.2s ease-in-out infinite}
+.codec-chev{animation:gcodec 2.2s ease-in-out infinite}
+.cb-arc{animation:gcbArc 2.2s ease-in-out infinite}
+.cb-fan{animation:gcbFan 2.2s ease-in-out infinite}
+.rays line{animation:gflick 2.2s ease-in-out infinite}
+.beamf{animation:gflick 2.2s ease-in-out infinite}
+.hdr-ray{animation:gflick 2.2s ease-in-out infinite}
+.cb-bolt{animation:gflick 2.2s ease-in-out infinite}
+.cb-spark{transform-box:fill-box;transform-origin:center;animation:gcbSpark 2.2s ease-in-out infinite}
+.flag{transform-box:fill-box;transform-origin:center;animation:gflag 2.2s ease-in-out infinite}
+@keyframes br{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-3px) scale(1.03)}}
+@keyframes gspin{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+@keyframes gspinr{0%,100%{transform:rotate(6deg)}50%{transform:rotate(-6deg)}}
+@keyframes gneedle{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(10deg)}}
+@keyframes geqb{0%,100%{transform:scaleY(.72)}50%{transform:scaleY(1)}}
+@keyframes gwave{to{stroke-dashoffset:-16}}
+@keyframes gpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes gpix{0%,100%{opacity:.4}50%{opacity:1}}
+@keyframes gflick{0%,100%{opacity:.4}50%{opacity:1}}
+@keyframes gcbArc{0%,100%{opacity:.2}50%{opacity:1}}
+@keyframes gcbWave{0%,100%{transform:translateX(-.9px)}50%{transform:translateX(.9px)}}
+@keyframes gcbSpark{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1.15)}}
+@keyframes gcbFan{0%,100%{opacity:.4}50%{opacity:1}}
+@keyframes gramp{0%,100%{opacity:1}50%{opacity:.22}}
+@keyframes ghdrSun{0%,100%{transform:translateY(1.1px)}50%{transform:translateY(-1.5px)}}
+@keyframes gcodec{0%,100%{transform:translateX(0)}50%{transform:translateX(1.1px)}}
+@keyframes gflag{0%,100%{transform:rotate(-2.8deg) scale(1)}50%{transform:rotate(2.8deg) scale(1.1)}}
+</style><rect x="1.7" y="1.7" width="298.6" height="76.6" rx="32" fill="url(#v13bg)" stroke="url(#v13rim)" stroke-width="2.8"/><rect x="5" y="5" width="292" height="70" rx="28" fill="none" stroke="#c9d0da" stroke-opacity=".23" stroke-width="1.3"/><path d="M28 6H274" stroke="#c9d0da" stroke-opacity=".45" stroke-width="1.4" stroke-linecap="round"/><svg x="12" y="17" width="46" height="46" viewBox="94 0 132 96" fill="none" stroke-linecap="round" stroke-linejoin="round" ><rect x="0" y="0" width="320" height="96" fill="#000000" fill-opacity="0.004"/><defs><linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a6a2a"/><stop offset=".3" stop-color="#c9a86a"/><stop offset=".5" stop-color="#f0d896"/><stop offset=".7" stop-color="#c9a86a"/><stop offset="1" stop-color="#8a6a2a"/></linearGradient></defs><style>
+.br{animation:br 2.2s ease-in-out infinite}
+.fz,.fz *{animation:none!important}
+.a-spin,.src-rot,.dts-rot{transform-box:fill-box;transform-origin:center;animation:gspin 2.2s ease-in-out infinite}
+.rspin{transform-box:fill-box;transform-origin:center;animation:gspin 2.2s ease-in-out infinite}
+.rspin-r{transform-box:fill-box;transform-origin:center;animation:gspinr 2.2s ease-in-out infinite}
+.a-needle{transform-box:fill-box;transform-origin:50% 88%;animation:gneedle 2.2s ease-in-out infinite}
+.gneedle{transform-box:fill-box;transform-origin:0% 100%;animation:gneedle 2.2s ease-in-out infinite}
+.a-eq{transform-box:fill-box;transform-origin:50% 100%;animation:geqb 2.2s ease-in-out infinite}
+.eqbar{transform-box:fill-box;transform-origin:50% 100%;animation:geqb 2.2s ease-in-out infinite}
+.a-wave{stroke-dasharray:5 3;animation:gwave 2.2s linear infinite}
+.cb-wave{animation:gcbWave 2.2s ease-in-out infinite}
+.a-pulse{transform-box:fill-box;transform-origin:center;animation:gpulse 2.2s ease-in-out infinite}
+.cb-pupil,.cb-core,.cb-gem{transform-box:fill-box;transform-origin:center;animation:gpulse 2.2s ease-in-out infinite}
+.pix rect{animation:gpix 2.2s ease-in-out infinite}
+.pxc{animation:gpix 2.2s ease-in-out infinite}
+.hdr-sun{transform-box:fill-box;transform-origin:center;animation:ghdrSun 2.2s ease-in-out infinite}
+.rband{animation:gramp 2.2s ease-in-out infinite}
+.codec-chev{animation:gcodec 2.2s ease-in-out infinite}
+.cb-arc{animation:gcbArc 2.2s ease-in-out infinite}
+.cb-fan{animation:gcbFan 2.2s ease-in-out infinite}
+.rays line{animation:gflick 2.2s ease-in-out infinite}
+.beamf{animation:gflick 2.2s ease-in-out infinite}
+.hdr-ray{animation:gflick 2.2s ease-in-out infinite}
+.cb-bolt{animation:gflick 2.2s ease-in-out infinite}
+.cb-spark{transform-box:fill-box;transform-origin:center;animation:gcbSpark 2.2s ease-in-out infinite}
+.flag{transform-box:fill-box;transform-origin:center;animation:gflag 2.2s ease-in-out infinite}
+@keyframes br{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-3px) scale(1.03)}}
+@keyframes gspin{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+@keyframes gspinr{0%,100%{transform:rotate(6deg)}50%{transform:rotate(-6deg)}}
+@keyframes gneedle{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(10deg)}}
+@keyframes geqb{0%,100%{transform:scaleY(.72)}50%{transform:scaleY(1)}}
+@keyframes gwave{to{stroke-dashoffset:-16}}
+@keyframes gpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes gpix{0%,100%{opacity:.4}50%{opacity:1}}
+@keyframes gflick{0%,100%{opacity:.4}50%{opacity:1}}
+@keyframes gcbArc{0%,100%{opacity:.2}50%{opacity:1}}
+@keyframes gcbWave{0%,100%{transform:translateX(-.9px)}50%{transform:translateX(.9px)}}
+@keyframes gcbSpark{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1.15)}}
+@keyframes gcbFan{0%,100%{opacity:.4}50%{opacity:1}}
+@keyframes gramp{0%,100%{opacity:1}50%{opacity:.22}}
+@keyframes ghdrSun{0%,100%{transform:translateY(1.1px)}50%{transform:translateY(-1.5px)}}
+@keyframes gcodec{0%,100%{transform:translateX(0)}50%{transform:translateX(1.1px)}}
+@keyframes gflag{0%,100%{transform:rotate(-2.8deg) scale(1)}50%{transform:rotate(2.8deg) scale(1.1)}}
+</style><g class="br" style="transform-origin:160.0px 48px"><svg x="105.8" y="8.0" width="108.4" height="80.0" viewBox="0 0 30 22" fill="none" class="flag"><clipPath id="icfcJP"><rect width="30" height="22" rx="3"></rect></clipPath><g clip-path="url(#icfcJP)"><rect width="30" height="22" fill="#f7f7f5"></rect><circle cx="15" cy="11" r="4.6" fill="#bc002d" stroke="none"></circle></g></svg><g fill="#e6ebf2" fill-rule="evenodd" stroke="#e6ebf2" stroke-width=".12" stroke-linejoin="round"><path d="M6 -18H9V-6Q9 0 3 0H0V-3H3Q6 -3 6 -6Z" transform="translate(65.00 56) scale(1.85)"/><path d="M2 -18H8Q15 -18 15 -12Q15 -6 8 -6H5V0H2ZM5 -15V-9H8Q12 -9 12 -12Q12 -15 8 -15Z" transform="translate(90.45 56) scale(1.85)"/><path d="M0 0 7 -18H11L18 0H14L12 -5H5L3 0ZM6 -8H11L8.5 -15Z" transform="translate(141.35 56) scale(1.85)"/><path d="M2 -18H5V-7Q5 -3 9 -3Q13 -3 13 -7V-18H16V-7Q16 0 9 0Q2 0 2 -7Z" transform="translate(174.20 56) scale(1.85)"/><path d="M2 -18H9Q17 -18 17 -9Q17 0 9 0H2ZM5 -15V-3H9Q14 -3 14 -9Q14 -15 9 -15Z" transform="translate(207.05 56) scale(1.85)"/><path d="M2 -18H5V0H2Z" transform="translate(239.90 56) scale(1.85)"/><path d="M10 -18Q18 -18 18 -9Q18 0 10 0Q1 0 1 -9Q1 -18 10 -18ZM10 -15Q4 -15 4 -9Q4 -3 10 -3Q15 -3 15 -9Q15 -15 10 -15Z" transform="translate(256.10 56) scale(1.85)"/></g></svg>
