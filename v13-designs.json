@@ -1,0 +1,2066 @@
+{
+  "pic-8k-p7-dual": {
+    "label": "8K DV P7 + ATMOS",
+    "icon": "dvp7",
+    "tier": "platinum",
+    "animated": true
+  },
+  "pic-8k-p7": {
+    "label": "8K DV P7",
+    "icon": "dvp7",
+    "tier": "gold",
+    "animated": true
+  },
+  "pic-8k-p8-dual": {
+    "label": "8K DV P8 + ATMOS",
+    "icon": "dvp8",
+    "tier": "platinum",
+    "animated": true
+  },
+  "pic-8k-p8": {
+    "label": "8K DV P8",
+    "icon": "dvp8",
+    "tier": "gold",
+    "animated": true
+  },
+  "pic-8k-p5-dual": {
+    "label": "8K DV P5 + ATMOS",
+    "icon": "dvp5",
+    "tier": "platinum",
+    "animated": true
+  },
+  "pic-8k-p5": {
+    "label": "8K DV P5",
+    "icon": "dvp5",
+    "tier": "gold",
+    "animated": true
+  },
+  "pic-8k-dv-dual": {
+    "label": "8K DV + ATMOS",
+    "icon": "v-dv",
+    "tier": "platinum",
+    "animated": true
+  },
+  "pic-8k-dv": {
+    "label": "8K DV",
+    "icon": "v-dv",
+    "tier": "gold",
+    "animated": true
+  },
+  "pic-8k-hdr10p": {
+    "label": "8K HDR10+",
+    "icon": "v-hdr10p",
+    "tier": "gold",
+    "animated": true
+  },
+  "pic-8k-vivid": {
+    "label": "8K HDR VIVID",
+    "icon": "v-hdrvivid",
+    "tier": "gold",
+    "animated": true
+  },
+  "pic-8k-hdr10": {
+    "label": "8K HDR10",
+    "icon": "v-hdr10",
+    "tier": "gold",
+    "animated": true
+  },
+  "pic-8k-hlg": {
+    "label": "8K HLG",
+    "icon": "v-hlg",
+    "tier": "gold",
+    "animated": true
+  },
+  "pic-8k-hdr": {
+    "label": "8K HDR",
+    "icon": "v-hdr",
+    "tier": "gold",
+    "animated": true
+  },
+  "pic-8k-sdr": {
+    "label": "8K SDR",
+    "icon": "v-sdr",
+    "tier": "silver",
+    "animated": true
+  },
+  "pic-8k-any": {
+    "label": "8K",
+    "icon": "r-8k",
+    "tier": "gold",
+    "animated": false
+  },
+  "pic-4k-p7-dual": {
+    "label": "4K DV P7 + ATMOS",
+    "icon": "dvp7",
+    "tier": "platinum",
+    "animated": true
+  },
+  "pic-4k-p7": {
+    "label": "4K DV P7",
+    "icon": "dvp7",
+    "tier": "gold",
+    "animated": true
+  },
+  "pic-4k-p8-dual": {
+    "label": "4K DV P8 + ATMOS",
+    "icon": "dvp8",
+    "tier": "platinum",
+    "animated": true
+  },
+  "pic-4k-p8": {
+    "label": "4K DV P8",
+    "icon": "dvp8",
+    "tier": "gold",
+    "animated": true
+  },
+  "pic-4k-p5-dual": {
+    "label": "4K DV P5 + ATMOS",
+    "icon": "dvp5",
+    "tier": "platinum",
+    "animated": true
+  },
+  "pic-4k-p5": {
+    "label": "4K DV P5",
+    "icon": "dvp5",
+    "tier": "gold",
+    "animated": true
+  },
+  "pic-4k-dv-dual": {
+    "label": "4K DV + ATMOS",
+    "icon": "v-dv",
+    "tier": "platinum",
+    "animated": true
+  },
+  "pic-4k-dv": {
+    "label": "4K DV",
+    "icon": "v-dv",
+    "tier": "gold",
+    "animated": true
+  },
+  "pic-4k-hdr10p": {
+    "label": "4K HDR10+",
+    "icon": "v-hdr10p",
+    "tier": "gold",
+    "animated": true
+  },
+  "pic-4k-vivid": {
+    "label": "4K HDR VIVID",
+    "icon": "v-hdrvivid",
+    "tier": "gold",
+    "animated": true
+  },
+  "pic-4k-hdr10": {
+    "label": "4K HDR10",
+    "icon": "v-hdr10",
+    "tier": "gold",
+    "animated": true
+  },
+  "pic-4k-hlg": {
+    "label": "4K HLG",
+    "icon": "v-hlg",
+    "tier": "gold",
+    "animated": true
+  },
+  "pic-4k-hdr": {
+    "label": "4K HDR",
+    "icon": "v-hdr",
+    "tier": "gold",
+    "animated": true
+  },
+  "pic-4k-sdr": {
+    "label": "4K SDR",
+    "icon": "v-sdr",
+    "tier": "silver",
+    "animated": true
+  },
+  "pic-4k-any": {
+    "label": "4K",
+    "icon": "r-4k",
+    "tier": "gold",
+    "animated": false
+  },
+  "pic-1080-p7-dual": {
+    "label": "1080P DV P7 + ATMOS",
+    "icon": "dvp7",
+    "tier": "platinum",
+    "animated": true
+  },
+  "pic-1080-p7": {
+    "label": "1080P DV P7",
+    "icon": "dvp7",
+    "tier": "gold",
+    "animated": true
+  },
+  "pic-1080-p8-dual": {
+    "label": "1080P DV P8 + ATMOS",
+    "icon": "dvp8",
+    "tier": "platinum",
+    "animated": true
+  },
+  "pic-1080-p8": {
+    "label": "1080P DV P8",
+    "icon": "dvp8",
+    "tier": "gold",
+    "animated": true
+  },
+  "pic-1080-p5-dual": {
+    "label": "1080P DV P5 + ATMOS",
+    "icon": "dvp5",
+    "tier": "platinum",
+    "animated": true
+  },
+  "pic-1080-p5": {
+    "label": "1080P DV P5",
+    "icon": "dvp5",
+    "tier": "gold",
+    "animated": true
+  },
+  "pic-1080-dv-dual": {
+    "label": "1080P DV + ATMOS",
+    "icon": "v-dv",
+    "tier": "platinum",
+    "animated": true
+  },
+  "pic-1080-dv": {
+    "label": "1080P DV",
+    "icon": "v-dv",
+    "tier": "gold",
+    "animated": true
+  },
+  "pic-1080-hdr10p": {
+    "label": "1080P HDR10+",
+    "icon": "v-hdr10p",
+    "tier": "gold",
+    "animated": true
+  },
+  "pic-1080-vivid": {
+    "label": "1080P HDR VIVID",
+    "icon": "v-hdrvivid",
+    "tier": "gold",
+    "animated": true
+  },
+  "pic-1080-hdr10": {
+    "label": "1080P HDR10",
+    "icon": "v-hdr10",
+    "tier": "silver",
+    "animated": true
+  },
+  "pic-1080-hlg": {
+    "label": "1080P HLG",
+    "icon": "v-hlg",
+    "tier": "silver",
+    "animated": true
+  },
+  "pic-1080-hdr": {
+    "label": "1080P HDR",
+    "icon": "v-hdr",
+    "tier": "silver",
+    "animated": true
+  },
+  "pic-1080-sdr": {
+    "label": "1080P SDR",
+    "icon": "v-sdr",
+    "tier": "silver",
+    "animated": true
+  },
+  "pic-1080-any": {
+    "label": "1080P",
+    "icon": "r-1080p",
+    "tier": "silver",
+    "animated": false
+  },
+  "pic-960-p7-dual": {
+    "label": "960P DV P7 + ATMOS",
+    "icon": "dvp7",
+    "tier": "platinum",
+    "animated": true
+  },
+  "pic-960-p7": {
+    "label": "960P DV P7",
+    "icon": "dvp7",
+    "tier": "gold",
+    "animated": true
+  },
+  "pic-960-p8-dual": {
+    "label": "960P DV P8 + ATMOS",
+    "icon": "dvp8",
+    "tier": "platinum",
+    "animated": true
+  },
+  "pic-960-p8": {
+    "label": "960P DV P8",
+    "icon": "dvp8",
+    "tier": "gold",
+    "animated": true
+  },
+  "pic-960-p5-dual": {
+    "label": "960P DV P5 + ATMOS",
+    "icon": "dvp5",
+    "tier": "platinum",
+    "animated": true
+  },
+  "pic-960-p5": {
+    "label": "960P DV P5",
+    "icon": "dvp5",
+    "tier": "gold",
+    "animated": true
+  },
+  "pic-960-dv-dual": {
+    "label": "960P DV + ATMOS",
+    "icon": "v-dv",
+    "tier": "platinum",
+    "animated": true
+  },
+  "pic-960-dv": {
+    "label": "960P DV",
+    "icon": "v-dv",
+    "tier": "gold",
+    "animated": true
+  },
+  "pic-960-hdr10p": {
+    "label": "960P HDR10+",
+    "icon": "v-hdr10p",
+    "tier": "gold",
+    "animated": true
+  },
+  "pic-960-vivid": {
+    "label": "960P HDR VIVID",
+    "icon": "v-hdrvivid",
+    "tier": "gold",
+    "animated": true
+  },
+  "pic-960-hdr10": {
+    "label": "960P HDR10",
+    "icon": "v-hdr10",
+    "tier": "silver",
+    "animated": true
+  },
+  "pic-960-hlg": {
+    "label": "960P HLG",
+    "icon": "v-hlg",
+    "tier": "silver",
+    "animated": true
+  },
+  "pic-960-hdr": {
+    "label": "960P HDR",
+    "icon": "v-hdr",
+    "tier": "silver",
+    "animated": true
+  },
+  "pic-960-sdr": {
+    "label": "960P SDR",
+    "icon": "v-sdr",
+    "tier": "silver",
+    "animated": true
+  },
+  "pic-960-any": {
+    "label": "960P",
+    "icon": "r-960p",
+    "tier": "silver",
+    "animated": false
+  },
+  "pic-720-p7-dual": {
+    "label": "720P DV P7 + ATMOS",
+    "icon": "dvp7",
+    "tier": "platinum",
+    "animated": true
+  },
+  "pic-720-p7": {
+    "label": "720P DV P7",
+    "icon": "dvp7",
+    "tier": "gold",
+    "animated": true
+  },
+  "pic-720-p8-dual": {
+    "label": "720P DV P8 + ATMOS",
+    "icon": "dvp8",
+    "tier": "platinum",
+    "animated": true
+  },
+  "pic-720-p8": {
+    "label": "720P DV P8",
+    "icon": "dvp8",
+    "tier": "gold",
+    "animated": true
+  },
+  "pic-720-p5-dual": {
+    "label": "720P DV P5 + ATMOS",
+    "icon": "dvp5",
+    "tier": "platinum",
+    "animated": true
+  },
+  "pic-720-p5": {
+    "label": "720P DV P5",
+    "icon": "dvp5",
+    "tier": "gold",
+    "animated": true
+  },
+  "pic-720-dv-dual": {
+    "label": "720P DV + ATMOS",
+    "icon": "v-dv",
+    "tier": "platinum",
+    "animated": true
+  },
+  "pic-720-dv": {
+    "label": "720P DV",
+    "icon": "v-dv",
+    "tier": "gold",
+    "animated": true
+  },
+  "pic-720-hdr10p": {
+    "label": "720P HDR10+",
+    "icon": "v-hdr10p",
+    "tier": "gold",
+    "animated": true
+  },
+  "pic-720-vivid": {
+    "label": "720P HDR VIVID",
+    "icon": "v-hdrvivid",
+    "tier": "gold",
+    "animated": true
+  },
+  "pic-720-hdr10": {
+    "label": "720P HDR10",
+    "icon": "v-hdr10",
+    "tier": "silver",
+    "animated": true
+  },
+  "pic-720-hlg": {
+    "label": "720P HLG",
+    "icon": "v-hlg",
+    "tier": "silver",
+    "animated": true
+  },
+  "pic-720-hdr": {
+    "label": "720P HDR",
+    "icon": "v-hdr",
+    "tier": "silver",
+    "animated": true
+  },
+  "pic-720-sdr": {
+    "label": "720P SDR",
+    "icon": "v-sdr",
+    "tier": "silver",
+    "animated": true
+  },
+  "pic-720-any": {
+    "label": "720P",
+    "icon": "r-720p",
+    "tier": "silver",
+    "animated": false
+  },
+  "pic-576-p7-dual": {
+    "label": "576P DV P7 + ATMOS",
+    "icon": "dvp7",
+    "tier": "platinum",
+    "animated": true
+  },
+  "pic-576-p7": {
+    "label": "576P DV P7",
+    "icon": "dvp7",
+    "tier": "gold",
+    "animated": true
+  },
+  "pic-576-p8-dual": {
+    "label": "576P DV P8 + ATMOS",
+    "icon": "dvp8",
+    "tier": "platinum",
+    "animated": true
+  },
+  "pic-576-p8": {
+    "label": "576P DV P8",
+    "icon": "dvp8",
+    "tier": "gold",
+    "animated": true
+  },
+  "pic-576-p5-dual": {
+    "label": "576P DV P5 + ATMOS",
+    "icon": "dvp5",
+    "tier": "platinum",
+    "animated": true
+  },
+  "pic-576-p5": {
+    "label": "576P DV P5",
+    "icon": "dvp5",
+    "tier": "gold",
+    "animated": true
+  },
+  "pic-576-dv-dual": {
+    "label": "576P DV + ATMOS",
+    "icon": "v-dv",
+    "tier": "platinum",
+    "animated": true
+  },
+  "pic-576-dv": {
+    "label": "576P DV",
+    "icon": "v-dv",
+    "tier": "gold",
+    "animated": true
+  },
+  "pic-576-hdr10p": {
+    "label": "576P HDR10+",
+    "icon": "v-hdr10p",
+    "tier": "gold",
+    "animated": true
+  },
+  "pic-576-vivid": {
+    "label": "576P HDR VIVID",
+    "icon": "v-hdrvivid",
+    "tier": "gold",
+    "animated": true
+  },
+  "pic-576-hdr10": {
+    "label": "576P HDR10",
+    "icon": "v-hdr10",
+    "tier": "silver",
+    "animated": true
+  },
+  "pic-576-hlg": {
+    "label": "576P HLG",
+    "icon": "v-hlg",
+    "tier": "silver",
+    "animated": true
+  },
+  "pic-576-hdr": {
+    "label": "576P HDR",
+    "icon": "v-hdr",
+    "tier": "silver",
+    "animated": true
+  },
+  "pic-576-sdr": {
+    "label": "576P SDR",
+    "icon": "v-sdr",
+    "tier": "silver",
+    "animated": true
+  },
+  "pic-576-any": {
+    "label": "576P",
+    "icon": "r-576p",
+    "tier": "silver",
+    "animated": false
+  },
+  "pic-540-p7-dual": {
+    "label": "540P DV P7 + ATMOS",
+    "icon": "dvp7",
+    "tier": "platinum",
+    "animated": true
+  },
+  "pic-540-p7": {
+    "label": "540P DV P7",
+    "icon": "dvp7",
+    "tier": "gold",
+    "animated": true
+  },
+  "pic-540-p8-dual": {
+    "label": "540P DV P8 + ATMOS",
+    "icon": "dvp8",
+    "tier": "platinum",
+    "animated": true
+  },
+  "pic-540-p8": {
+    "label": "540P DV P8",
+    "icon": "dvp8",
+    "tier": "gold",
+    "animated": true
+  },
+  "pic-540-p5-dual": {
+    "label": "540P DV P5 + ATMOS",
+    "icon": "dvp5",
+    "tier": "platinum",
+    "animated": true
+  },
+  "pic-540-p5": {
+    "label": "540P DV P5",
+    "icon": "dvp5",
+    "tier": "gold",
+    "animated": true
+  },
+  "pic-540-dv-dual": {
+    "label": "540P DV + ATMOS",
+    "icon": "v-dv",
+    "tier": "platinum",
+    "animated": true
+  },
+  "pic-540-dv": {
+    "label": "540P DV",
+    "icon": "v-dv",
+    "tier": "gold",
+    "animated": true
+  },
+  "pic-540-hdr10p": {
+    "label": "540P HDR10+",
+    "icon": "v-hdr10p",
+    "tier": "gold",
+    "animated": true
+  },
+  "pic-540-vivid": {
+    "label": "540P HDR VIVID",
+    "icon": "v-hdrvivid",
+    "tier": "gold",
+    "animated": true
+  },
+  "pic-540-hdr10": {
+    "label": "540P HDR10",
+    "icon": "v-hdr10",
+    "tier": "silver",
+    "animated": true
+  },
+  "pic-540-hlg": {
+    "label": "540P HLG",
+    "icon": "v-hlg",
+    "tier": "silver",
+    "animated": true
+  },
+  "pic-540-hdr": {
+    "label": "540P HDR",
+    "icon": "v-hdr",
+    "tier": "silver",
+    "animated": true
+  },
+  "pic-540-sdr": {
+    "label": "540P SDR",
+    "icon": "v-sdr",
+    "tier": "silver",
+    "animated": true
+  },
+  "pic-540-any": {
+    "label": "540P",
+    "icon": "r-540p",
+    "tier": "silver",
+    "animated": false
+  },
+  "pic-480-p7-dual": {
+    "label": "480P DV P7 + ATMOS",
+    "icon": "dvp7",
+    "tier": "platinum",
+    "animated": true
+  },
+  "pic-480-p7": {
+    "label": "480P DV P7",
+    "icon": "dvp7",
+    "tier": "gold",
+    "animated": true
+  },
+  "pic-480-p8-dual": {
+    "label": "480P DV P8 + ATMOS",
+    "icon": "dvp8",
+    "tier": "platinum",
+    "animated": true
+  },
+  "pic-480-p8": {
+    "label": "480P DV P8",
+    "icon": "dvp8",
+    "tier": "gold",
+    "animated": true
+  },
+  "pic-480-p5-dual": {
+    "label": "480P DV P5 + ATMOS",
+    "icon": "dvp5",
+    "tier": "platinum",
+    "animated": true
+  },
+  "pic-480-p5": {
+    "label": "480P DV P5",
+    "icon": "dvp5",
+    "tier": "gold",
+    "animated": true
+  },
+  "pic-480-dv-dual": {
+    "label": "480P DV + ATMOS",
+    "icon": "v-dv",
+    "tier": "platinum",
+    "animated": true
+  },
+  "pic-480-dv": {
+    "label": "480P DV",
+    "icon": "v-dv",
+    "tier": "gold",
+    "animated": true
+  },
+  "pic-480-hdr10p": {
+    "label": "480P HDR10+",
+    "icon": "v-hdr10p",
+    "tier": "gold",
+    "animated": true
+  },
+  "pic-480-vivid": {
+    "label": "480P HDR VIVID",
+    "icon": "v-hdrvivid",
+    "tier": "gold",
+    "animated": true
+  },
+  "pic-480-hdr10": {
+    "label": "480P HDR10",
+    "icon": "v-hdr10",
+    "tier": "silver",
+    "animated": true
+  },
+  "pic-480-hlg": {
+    "label": "480P HLG",
+    "icon": "v-hlg",
+    "tier": "silver",
+    "animated": true
+  },
+  "pic-480-hdr": {
+    "label": "480P HDR",
+    "icon": "v-hdr",
+    "tier": "silver",
+    "animated": true
+  },
+  "pic-480-sdr": {
+    "label": "480P SDR",
+    "icon": "v-sdr",
+    "tier": "silver",
+    "animated": true
+  },
+  "pic-480-any": {
+    "label": "480P",
+    "icon": "r-480p",
+    "tier": "silver",
+    "animated": false
+  },
+  "pic-any-p7-dual": {
+    "label": "DV P7 + ATMOS",
+    "icon": "dvp7",
+    "tier": "platinum",
+    "animated": true
+  },
+  "pic-any-p7": {
+    "label": "DV P7",
+    "icon": "dvp7",
+    "tier": "gold",
+    "animated": false
+  },
+  "pic-any-p8-dual": {
+    "label": "DV P8 + ATMOS",
+    "icon": "dvp8",
+    "tier": "platinum",
+    "animated": true
+  },
+  "pic-any-p8": {
+    "label": "DV P8",
+    "icon": "dvp8",
+    "tier": "gold",
+    "animated": false
+  },
+  "pic-any-p5-dual": {
+    "label": "DV P5 + ATMOS",
+    "icon": "dvp5",
+    "tier": "platinum",
+    "animated": true
+  },
+  "pic-any-p5": {
+    "label": "DV P5",
+    "icon": "dvp5",
+    "tier": "gold",
+    "animated": false
+  },
+  "pic-any-dv-dual": {
+    "label": "DV + ATMOS",
+    "icon": "v-dv",
+    "tier": "platinum",
+    "animated": true
+  },
+  "pic-any-dv": {
+    "label": "DV",
+    "icon": "v-dv",
+    "tier": "gold",
+    "animated": false
+  },
+  "pic-any-hdr10p": {
+    "label": "HDR10+",
+    "icon": "v-hdr10p",
+    "tier": "gold",
+    "animated": false
+  },
+  "pic-any-vivid": {
+    "label": "HDR VIVID",
+    "icon": "v-hdrvivid",
+    "tier": "gold",
+    "animated": false
+  },
+  "pic-any-hdr10": {
+    "label": "HDR10",
+    "icon": "v-hdr10",
+    "tier": "silver",
+    "animated": false
+  },
+  "pic-any-hlg": {
+    "label": "HLG",
+    "icon": "v-hlg",
+    "tier": "silver",
+    "animated": false
+  },
+  "pic-any-hdr": {
+    "label": "HDR",
+    "icon": "v-hdr",
+    "tier": "silver",
+    "animated": false
+  },
+  "pic-any-sdr": {
+    "label": "SDR",
+    "icon": "v-sdr",
+    "tier": "silver",
+    "animated": false
+  },
+  "pic-any-any-iso": {
+    "label": "ISO",
+    "icon": "s-iso",
+    "tier": "gold",
+    "animated": false
+  },
+  "pic-any-any-remux": {
+    "label": "REMUX",
+    "icon": "s-remux",
+    "tier": "gold",
+    "animated": false
+  },
+  "pic-any-any-uhdbd": {
+    "label": "UHD BLU-RAY",
+    "icon": "s-uhdbd",
+    "tier": "silver",
+    "animated": false
+  },
+  "pic-any-any-bluray": {
+    "label": "BLU-RAY",
+    "icon": "s-bluray",
+    "tier": "silver",
+    "animated": false
+  },
+  "pic-any-any-webdl": {
+    "label": "WEB-DL",
+    "icon": "s-webdl",
+    "tier": "silver",
+    "animated": false
+  },
+  "pic-any-any-webrip": {
+    "label": "WEBRIP",
+    "icon": "s-webrip",
+    "tier": "silver",
+    "animated": false
+  },
+  "pic-any-any-bdrip": {
+    "label": "BDRIP",
+    "icon": "s-bdrip",
+    "tier": "silver",
+    "animated": false
+  },
+  "pic-any-any-hdtv": {
+    "label": "HDTV",
+    "icon": "s-hdtv",
+    "tier": "silver",
+    "animated": false
+  },
+  "pic-any-any-hdrip": {
+    "label": "HDRIP",
+    "icon": "s-hdrip",
+    "tier": "silver",
+    "animated": false
+  },
+  "pic-any-any-dvdrip": {
+    "label": "DVD RIP",
+    "icon": "s-dvdrip",
+    "tier": "silver",
+    "animated": false
+  },
+  "aud-dual-714": {
+    "label": "7.1.4",
+    "icon": "ch-714",
+    "tier": "silver",
+    "animated": false
+  },
+  "aud-atmos-714": {
+    "label": "ATMOS 7.1.4",
+    "icon": "a-atmos",
+    "tier": "gold",
+    "animated": true
+  },
+  "aud-truehd-714": {
+    "label": "TRUEHD 7.1.4",
+    "icon": "a-truehd",
+    "tier": "gold",
+    "animated": true
+  },
+  "aud-dtsx-714": {
+    "label": "DTS:X 7.1.4",
+    "icon": "a-dtsx",
+    "tier": "gold",
+    "animated": true
+  },
+  "aud-dtsma-714": {
+    "label": "DTS-HD MA 7.1.4",
+    "icon": "a-dtshdma",
+    "tier": "gold",
+    "animated": true
+  },
+  "aud-dtshd-714": {
+    "label": "DTS-HD 7.1.4",
+    "icon": "a-dtshd",
+    "tier": "silver",
+    "animated": true
+  },
+  "aud-pcm-714": {
+    "label": "PCM 7.1.4",
+    "icon": "a-lpcm",
+    "tier": "silver",
+    "animated": true
+  },
+  "aud-flac-714": {
+    "label": "FLAC 7.1.4",
+    "icon": "a-flac",
+    "tier": "silver",
+    "animated": true
+  },
+  "aud-ddp-714": {
+    "label": "DD+ 7.1.4",
+    "icon": "a-ddp",
+    "tier": "silver",
+    "animated": true
+  },
+  "aud-dts-714": {
+    "label": "DTS 7.1.4",
+    "icon": "a-dts",
+    "tier": "silver",
+    "animated": true
+  },
+  "aud-dd-714": {
+    "label": "DD 7.1.4",
+    "icon": "a-dd",
+    "tier": "silver",
+    "animated": true
+  },
+  "aud-opus-714": {
+    "label": "OPUS 7.1.4",
+    "icon": "a-opus",
+    "tier": "silver",
+    "animated": true
+  },
+  "aud-aac-714": {
+    "label": "AAC 7.1.4",
+    "icon": "a-aac",
+    "tier": "silver",
+    "animated": true
+  },
+  "aud-any-714": {
+    "label": "7.1.4",
+    "icon": "ch-714",
+    "tier": "silver",
+    "animated": false
+  },
+  "aud-dual-514": {
+    "label": "5.1.4",
+    "icon": "ch-514",
+    "tier": "silver",
+    "animated": false
+  },
+  "aud-atmos-514": {
+    "label": "ATMOS 5.1.4",
+    "icon": "a-atmos",
+    "tier": "gold",
+    "animated": true
+  },
+  "aud-truehd-514": {
+    "label": "TRUEHD 5.1.4",
+    "icon": "a-truehd",
+    "tier": "gold",
+    "animated": true
+  },
+  "aud-dtsx-514": {
+    "label": "DTS:X 5.1.4",
+    "icon": "a-dtsx",
+    "tier": "gold",
+    "animated": true
+  },
+  "aud-dtsma-514": {
+    "label": "DTS-HD MA 5.1.4",
+    "icon": "a-dtshdma",
+    "tier": "gold",
+    "animated": true
+  },
+  "aud-dtshd-514": {
+    "label": "DTS-HD 5.1.4",
+    "icon": "a-dtshd",
+    "tier": "silver",
+    "animated": true
+  },
+  "aud-pcm-514": {
+    "label": "PCM 5.1.4",
+    "icon": "a-lpcm",
+    "tier": "silver",
+    "animated": true
+  },
+  "aud-flac-514": {
+    "label": "FLAC 5.1.4",
+    "icon": "a-flac",
+    "tier": "silver",
+    "animated": true
+  },
+  "aud-ddp-514": {
+    "label": "DD+ 5.1.4",
+    "icon": "a-ddp",
+    "tier": "silver",
+    "animated": true
+  },
+  "aud-dts-514": {
+    "label": "DTS 5.1.4",
+    "icon": "a-dts",
+    "tier": "silver",
+    "animated": true
+  },
+  "aud-dd-514": {
+    "label": "DD 5.1.4",
+    "icon": "a-dd",
+    "tier": "silver",
+    "animated": true
+  },
+  "aud-opus-514": {
+    "label": "OPUS 5.1.4",
+    "icon": "a-opus",
+    "tier": "silver",
+    "animated": true
+  },
+  "aud-aac-514": {
+    "label": "AAC 5.1.4",
+    "icon": "a-aac",
+    "tier": "silver",
+    "animated": true
+  },
+  "aud-any-514": {
+    "label": "5.1.4",
+    "icon": "ch-514",
+    "tier": "silver",
+    "animated": false
+  },
+  "aud-dual-512": {
+    "label": "5.1.2",
+    "icon": "ch-512",
+    "tier": "silver",
+    "animated": false
+  },
+  "aud-atmos-512": {
+    "label": "ATMOS 5.1.2",
+    "icon": "a-atmos",
+    "tier": "gold",
+    "animated": true
+  },
+  "aud-truehd-512": {
+    "label": "TRUEHD 5.1.2",
+    "icon": "a-truehd",
+    "tier": "gold",
+    "animated": true
+  },
+  "aud-dtsx-512": {
+    "label": "DTS:X 5.1.2",
+    "icon": "a-dtsx",
+    "tier": "gold",
+    "animated": true
+  },
+  "aud-dtsma-512": {
+    "label": "DTS-HD MA 5.1.2",
+    "icon": "a-dtshdma",
+    "tier": "gold",
+    "animated": true
+  },
+  "aud-dtshd-512": {
+    "label": "DTS-HD 5.1.2",
+    "icon": "a-dtshd",
+    "tier": "silver",
+    "animated": true
+  },
+  "aud-pcm-512": {
+    "label": "PCM 5.1.2",
+    "icon": "a-lpcm",
+    "tier": "silver",
+    "animated": true
+  },
+  "aud-flac-512": {
+    "label": "FLAC 5.1.2",
+    "icon": "a-flac",
+    "tier": "silver",
+    "animated": true
+  },
+  "aud-ddp-512": {
+    "label": "DD+ 5.1.2",
+    "icon": "a-ddp",
+    "tier": "silver",
+    "animated": true
+  },
+  "aud-dts-512": {
+    "label": "DTS 5.1.2",
+    "icon": "a-dts",
+    "tier": "silver",
+    "animated": true
+  },
+  "aud-dd-512": {
+    "label": "DD 5.1.2",
+    "icon": "a-dd",
+    "tier": "silver",
+    "animated": true
+  },
+  "aud-opus-512": {
+    "label": "OPUS 5.1.2",
+    "icon": "a-opus",
+    "tier": "silver",
+    "animated": true
+  },
+  "aud-aac-512": {
+    "label": "AAC 5.1.2",
+    "icon": "a-aac",
+    "tier": "silver",
+    "animated": true
+  },
+  "aud-any-512": {
+    "label": "5.1.2",
+    "icon": "ch-512",
+    "tier": "silver",
+    "animated": false
+  },
+  "aud-dual-71": {
+    "label": "7.1",
+    "icon": "ch-71",
+    "tier": "silver",
+    "animated": false
+  },
+  "aud-atmos-71": {
+    "label": "ATMOS 7.1",
+    "icon": "a-atmos",
+    "tier": "gold",
+    "animated": true
+  },
+  "aud-truehd-71": {
+    "label": "TRUEHD 7.1",
+    "icon": "a-truehd",
+    "tier": "gold",
+    "animated": true
+  },
+  "aud-dtsx-71": {
+    "label": "DTS:X 7.1",
+    "icon": "a-dtsx",
+    "tier": "gold",
+    "animated": true
+  },
+  "aud-dtsma-71": {
+    "label": "DTS-HD MA 7.1",
+    "icon": "a-dtshdma",
+    "tier": "gold",
+    "animated": true
+  },
+  "aud-dtshd-71": {
+    "label": "DTS-HD 7.1",
+    "icon": "a-dtshd",
+    "tier": "silver",
+    "animated": true
+  },
+  "aud-pcm-71": {
+    "label": "PCM 7.1",
+    "icon": "a-lpcm",
+    "tier": "silver",
+    "animated": true
+  },
+  "aud-flac-71": {
+    "label": "FLAC 7.1",
+    "icon": "a-flac",
+    "tier": "silver",
+    "animated": true
+  },
+  "aud-ddp-71": {
+    "label": "DD+ 7.1",
+    "icon": "a-ddp",
+    "tier": "silver",
+    "animated": true
+  },
+  "aud-dts-71": {
+    "label": "DTS 7.1",
+    "icon": "a-dts",
+    "tier": "silver",
+    "animated": true
+  },
+  "aud-dd-71": {
+    "label": "DD 7.1",
+    "icon": "a-dd",
+    "tier": "silver",
+    "animated": true
+  },
+  "aud-opus-71": {
+    "label": "OPUS 7.1",
+    "icon": "a-opus",
+    "tier": "silver",
+    "animated": true
+  },
+  "aud-aac-71": {
+    "label": "AAC 7.1",
+    "icon": "a-aac",
+    "tier": "silver",
+    "animated": true
+  },
+  "aud-any-71": {
+    "label": "7.1",
+    "icon": "ch-71",
+    "tier": "silver",
+    "animated": false
+  },
+  "aud-dual-61": {
+    "label": "6.1",
+    "icon": "c-61",
+    "tier": "silver",
+    "animated": false
+  },
+  "aud-atmos-61": {
+    "label": "ATMOS 6.1",
+    "icon": "a-atmos",
+    "tier": "gold",
+    "animated": true
+  },
+  "aud-truehd-61": {
+    "label": "TRUEHD 6.1",
+    "icon": "a-truehd",
+    "tier": "gold",
+    "animated": true
+  },
+  "aud-dtsx-61": {
+    "label": "DTS:X 6.1",
+    "icon": "a-dtsx",
+    "tier": "gold",
+    "animated": true
+  },
+  "aud-dtsma-61": {
+    "label": "DTS-HD MA 6.1",
+    "icon": "a-dtshdma",
+    "tier": "gold",
+    "animated": true
+  },
+  "aud-dtshd-61": {
+    "label": "DTS-HD 6.1",
+    "icon": "a-dtshd",
+    "tier": "silver",
+    "animated": true
+  },
+  "aud-pcm-61": {
+    "label": "PCM 6.1",
+    "icon": "a-lpcm",
+    "tier": "silver",
+    "animated": true
+  },
+  "aud-flac-61": {
+    "label": "FLAC 6.1",
+    "icon": "a-flac",
+    "tier": "silver",
+    "animated": true
+  },
+  "aud-ddp-61": {
+    "label": "DD+ 6.1",
+    "icon": "a-ddp",
+    "tier": "silver",
+    "animated": true
+  },
+  "aud-dts-61": {
+    "label": "DTS 6.1",
+    "icon": "a-dts",
+    "tier": "silver",
+    "animated": true
+  },
+  "aud-dd-61": {
+    "label": "DD 6.1",
+    "icon": "a-dd",
+    "tier": "silver",
+    "animated": true
+  },
+  "aud-opus-61": {
+    "label": "OPUS 6.1",
+    "icon": "a-opus",
+    "tier": "silver",
+    "animated": true
+  },
+  "aud-aac-61": {
+    "label": "AAC 6.1",
+    "icon": "a-aac",
+    "tier": "silver",
+    "animated": true
+  },
+  "aud-any-61": {
+    "label": "6.1",
+    "icon": "c-61",
+    "tier": "silver",
+    "animated": false
+  },
+  "aud-dual-51": {
+    "label": "5.1",
+    "icon": "ch-51",
+    "tier": "silver",
+    "animated": false
+  },
+  "aud-atmos-51": {
+    "label": "ATMOS 5.1",
+    "icon": "a-atmos",
+    "tier": "gold",
+    "animated": true
+  },
+  "aud-truehd-51": {
+    "label": "TRUEHD 5.1",
+    "icon": "a-truehd",
+    "tier": "gold",
+    "animated": true
+  },
+  "aud-dtsx-51": {
+    "label": "DTS:X 5.1",
+    "icon": "a-dtsx",
+    "tier": "gold",
+    "animated": true
+  },
+  "aud-dtsma-51": {
+    "label": "DTS-HD MA 5.1",
+    "icon": "a-dtshdma",
+    "tier": "gold",
+    "animated": true
+  },
+  "aud-dtshd-51": {
+    "label": "DTS-HD 5.1",
+    "icon": "a-dtshd",
+    "tier": "silver",
+    "animated": true
+  },
+  "aud-pcm-51": {
+    "label": "PCM 5.1",
+    "icon": "a-lpcm",
+    "tier": "silver",
+    "animated": true
+  },
+  "aud-flac-51": {
+    "label": "FLAC 5.1",
+    "icon": "a-flac",
+    "tier": "silver",
+    "animated": true
+  },
+  "aud-ddp-51": {
+    "label": "DD+ 5.1",
+    "icon": "a-ddp",
+    "tier": "silver",
+    "animated": true
+  },
+  "aud-dts-51": {
+    "label": "DTS 5.1",
+    "icon": "a-dts",
+    "tier": "silver",
+    "animated": true
+  },
+  "aud-dd-51": {
+    "label": "DD 5.1",
+    "icon": "a-dd",
+    "tier": "silver",
+    "animated": true
+  },
+  "aud-opus-51": {
+    "label": "OPUS 5.1",
+    "icon": "a-opus",
+    "tier": "silver",
+    "animated": true
+  },
+  "aud-aac-51": {
+    "label": "AAC 5.1",
+    "icon": "a-aac",
+    "tier": "silver",
+    "animated": true
+  },
+  "aud-any-51": {
+    "label": "5.1",
+    "icon": "ch-51",
+    "tier": "silver",
+    "animated": false
+  },
+  "aud-dual-20": {
+    "label": "2.0",
+    "icon": "c-20",
+    "tier": "silver",
+    "animated": false
+  },
+  "aud-atmos-20": {
+    "label": "ATMOS 2.0",
+    "icon": "a-atmos",
+    "tier": "gold",
+    "animated": true
+  },
+  "aud-truehd-20": {
+    "label": "TRUEHD 2.0",
+    "icon": "a-truehd",
+    "tier": "gold",
+    "animated": true
+  },
+  "aud-dtsx-20": {
+    "label": "DTS:X 2.0",
+    "icon": "a-dtsx",
+    "tier": "gold",
+    "animated": true
+  },
+  "aud-dtsma-20": {
+    "label": "DTS-HD MA 2.0",
+    "icon": "a-dtshdma",
+    "tier": "gold",
+    "animated": true
+  },
+  "aud-dtshd-20": {
+    "label": "DTS-HD 2.0",
+    "icon": "a-dtshd",
+    "tier": "silver",
+    "animated": true
+  },
+  "aud-pcm-20": {
+    "label": "PCM 2.0",
+    "icon": "a-lpcm",
+    "tier": "silver",
+    "animated": true
+  },
+  "aud-flac-20": {
+    "label": "FLAC 2.0",
+    "icon": "a-flac",
+    "tier": "silver",
+    "animated": true
+  },
+  "aud-ddp-20": {
+    "label": "DD+ 2.0",
+    "icon": "a-ddp",
+    "tier": "silver",
+    "animated": true
+  },
+  "aud-dts-20": {
+    "label": "DTS 2.0",
+    "icon": "a-dts",
+    "tier": "silver",
+    "animated": true
+  },
+  "aud-dd-20": {
+    "label": "DD 2.0",
+    "icon": "a-dd",
+    "tier": "silver",
+    "animated": true
+  },
+  "aud-opus-20": {
+    "label": "OPUS 2.0",
+    "icon": "a-opus",
+    "tier": "silver",
+    "animated": true
+  },
+  "aud-aac-20": {
+    "label": "AAC 2.0",
+    "icon": "a-aac",
+    "tier": "silver",
+    "animated": true
+  },
+  "aud-any-20": {
+    "label": "2.0",
+    "icon": "c-20",
+    "tier": "silver",
+    "animated": false
+  },
+  "aud-dual-10": {
+    "label": "1.0",
+    "icon": "c-10",
+    "tier": "silver",
+    "animated": false
+  },
+  "aud-atmos-10": {
+    "label": "ATMOS 1.0",
+    "icon": "a-atmos",
+    "tier": "gold",
+    "animated": true
+  },
+  "aud-truehd-10": {
+    "label": "TRUEHD 1.0",
+    "icon": "a-truehd",
+    "tier": "gold",
+    "animated": true
+  },
+  "aud-dtsx-10": {
+    "label": "DTS:X 1.0",
+    "icon": "a-dtsx",
+    "tier": "gold",
+    "animated": true
+  },
+  "aud-dtsma-10": {
+    "label": "DTS-HD MA 1.0",
+    "icon": "a-dtshdma",
+    "tier": "gold",
+    "animated": true
+  },
+  "aud-dtshd-10": {
+    "label": "DTS-HD 1.0",
+    "icon": "a-dtshd",
+    "tier": "silver",
+    "animated": true
+  },
+  "aud-pcm-10": {
+    "label": "PCM 1.0",
+    "icon": "a-lpcm",
+    "tier": "silver",
+    "animated": true
+  },
+  "aud-flac-10": {
+    "label": "FLAC 1.0",
+    "icon": "a-flac",
+    "tier": "silver",
+    "animated": true
+  },
+  "aud-ddp-10": {
+    "label": "DD+ 1.0",
+    "icon": "a-ddp",
+    "tier": "silver",
+    "animated": true
+  },
+  "aud-dts-10": {
+    "label": "DTS 1.0",
+    "icon": "a-dts",
+    "tier": "silver",
+    "animated": true
+  },
+  "aud-dd-10": {
+    "label": "DD 1.0",
+    "icon": "a-dd",
+    "tier": "silver",
+    "animated": true
+  },
+  "aud-opus-10": {
+    "label": "OPUS 1.0",
+    "icon": "a-opus",
+    "tier": "silver",
+    "animated": true
+  },
+  "aud-aac-10": {
+    "label": "AAC 1.0",
+    "icon": "a-aac",
+    "tier": "silver",
+    "animated": true
+  },
+  "aud-any-10": {
+    "label": "1.0",
+    "icon": "c-10",
+    "tier": "silver",
+    "animated": false
+  },
+  "aud-atmos-any": {
+    "label": "ATMOS",
+    "icon": "a-atmos",
+    "tier": "gold",
+    "animated": false
+  },
+  "aud-truehd-any": {
+    "label": "TRUEHD",
+    "icon": "a-truehd",
+    "tier": "gold",
+    "animated": false
+  },
+  "aud-dtsx-any": {
+    "label": "DTS:X",
+    "icon": "a-dtsx",
+    "tier": "gold",
+    "animated": false
+  },
+  "aud-dtsma-any": {
+    "label": "DTS-HD MA",
+    "icon": "a-dtshdma",
+    "tier": "gold",
+    "animated": false
+  },
+  "aud-dtshd-any": {
+    "label": "DTS-HD",
+    "icon": "a-dtshd",
+    "tier": "silver",
+    "animated": false
+  },
+  "aud-pcm-any": {
+    "label": "PCM",
+    "icon": "a-lpcm",
+    "tier": "silver",
+    "animated": false
+  },
+  "aud-flac-any": {
+    "label": "FLAC",
+    "icon": "a-flac",
+    "tier": "silver",
+    "animated": false
+  },
+  "aud-ddp-any": {
+    "label": "DD+",
+    "icon": "a-ddp",
+    "tier": "silver",
+    "animated": false
+  },
+  "aud-dts-any": {
+    "label": "DTS",
+    "icon": "a-dts",
+    "tier": "silver",
+    "animated": false
+  },
+  "aud-dd-any": {
+    "label": "DD",
+    "icon": "a-dd",
+    "tier": "silver",
+    "animated": false
+  },
+  "aud-opus-any": {
+    "label": "OPUS",
+    "icon": "a-opus",
+    "tier": "silver",
+    "animated": false
+  },
+  "aud-aac-any": {
+    "label": "AAC",
+    "icon": "a-aac",
+    "tier": "silver",
+    "animated": false
+  },
+  "lang-dual": {
+    "label": "DUAL AUDIO",
+    "icon": "lang-dual",
+    "tier": "graphite",
+    "animated": false
+  },
+  "lang-cn": {
+    "label": "CN AUDIO",
+    "icon": "lang-cn",
+    "tier": "graphite",
+    "animated": false
+  },
+  "lang-tw": {
+    "label": "TW AUDIO",
+    "icon": "lang-tw",
+    "tier": "graphite",
+    "animated": false
+  },
+  "lang-yue": {
+    "label": "HK AUDIO",
+    "icon": "lang-yue",
+    "tier": "graphite",
+    "animated": false
+  },
+  "lang-jp": {
+    "label": "JP AUDIO",
+    "icon": "lang-jp",
+    "tier": "graphite",
+    "animated": false
+  },
+  "lang-kr": {
+    "label": "KR AUDIO",
+    "icon": "lang-kr",
+    "tier": "graphite",
+    "animated": false
+  },
+  "lang-en": {
+    "label": "EN AUDIO",
+    "icon": "lang-en",
+    "tier": "graphite",
+    "animated": false
+  },
+  "lang-shangyi": {
+    "label": "SHANGYI",
+    "icon": "lang-shangyi",
+    "tier": "graphite",
+    "animated": false
+  },
+  "lang-changyi": {
+    "label": "CHANGYI",
+    "icon": "lang-changyi",
+    "tier": "graphite",
+    "animated": false
+  },
+  "lang-fr": {
+    "label": "FR AUDIO",
+    "icon": "lang-fr",
+    "tier": "graphite",
+    "animated": false
+  },
+  "lang-de": {
+    "label": "DE AUDIO",
+    "icon": "lang-de",
+    "tier": "graphite",
+    "animated": false
+  },
+  "lang-es": {
+    "label": "ES AUDIO",
+    "icon": "lang-es",
+    "tier": "graphite",
+    "animated": false
+  },
+  "lang-it": {
+    "label": "IT AUDIO",
+    "icon": "lang-it",
+    "tier": "graphite",
+    "animated": false
+  },
+  "lang-pt": {
+    "label": "PT AUDIO",
+    "icon": "lang-pt",
+    "tier": "graphite",
+    "animated": false
+  },
+  "lang-ru": {
+    "label": "RU AUDIO",
+    "icon": "lang-ru",
+    "tier": "graphite",
+    "animated": false
+  },
+  "lang-ar": {
+    "label": "AR AUDIO",
+    "icon": "lang-ar",
+    "tier": "graphite",
+    "animated": false
+  },
+  "lang-th": {
+    "label": "TH AUDIO",
+    "icon": "lang-th",
+    "tier": "graphite",
+    "animated": false
+  },
+  "lang-vi": {
+    "label": "VI AUDIO",
+    "icon": "lang-vi",
+    "tier": "graphite",
+    "animated": false
+  },
+  "lang-id": {
+    "label": "ID AUDIO",
+    "icon": "lang-id",
+    "tier": "graphite",
+    "animated": false
+  },
+  "lang-tr": {
+    "label": "TR AUDIO",
+    "icon": "lang-tr",
+    "tier": "graphite",
+    "animated": false
+  },
+  "lang-nl": {
+    "label": "NL AUDIO",
+    "icon": "lang-nl",
+    "tier": "graphite",
+    "animated": false
+  },
+  "lang-pl": {
+    "label": "PL AUDIO",
+    "icon": "lang-pl",
+    "tier": "graphite",
+    "animated": false
+  },
+  "lang-sv": {
+    "label": "SV AUDIO",
+    "icon": "lang-sv",
+    "tier": "graphite",
+    "animated": false
+  },
+  "lang-hi": {
+    "label": "HI AUDIO",
+    "icon": "lang-hi",
+    "tier": "graphite",
+    "animated": false
+  },
+  "lang-uk": {
+    "label": "UK AUDIO",
+    "icon": "lang-uk",
+    "tier": "graphite",
+    "animated": false
+  },
+  "sub-no": {
+    "label": "NO SUB",
+    "icon": "sub-no",
+    "tier": "graphite",
+    "animated": false
+  },
+  "sub-cn-eng-combo": {
+    "label": "ZH+EN SUB",
+    "icon": "sub-en",
+    "tier": "graphite",
+    "animated": true
+  },
+  "sub-chs-cht": {
+    "label": "CHS+CHT SUB",
+    "icon": "sub-en",
+    "tier": "graphite",
+    "animated": true
+  },
+  "sub-fx": {
+    "label": "FX SUB",
+    "icon": "sub-fx",
+    "tier": "graphite",
+    "animated": false
+  },
+  "sub-en": {
+    "label": "ZH+EN SUB",
+    "icon": "sub-en",
+    "tier": "graphite",
+    "animated": false
+  },
+  "sub-cn": {
+    "label": "CHS SUB",
+    "icon": "sub-cn",
+    "tier": "graphite",
+    "animated": false
+  },
+  "sub-tw": {
+    "label": "CHT SUB",
+    "icon": "sub-tw",
+    "tier": "graphite",
+    "animated": false
+  },
+  "sub-zh": {
+    "label": "ZH SUB",
+    "icon": "sub-zh",
+    "tier": "graphite",
+    "animated": false
+  },
+  "sub-eng": {
+    "label": "ENG SUB",
+    "icon": "sub-eng",
+    "tier": "graphite",
+    "animated": false
+  },
+  "sub-in": {
+    "label": "MUXED SUB",
+    "icon": "sub-in",
+    "tier": "graphite",
+    "animated": false
+  },
+  "sub-emb": {
+    "label": "EMBEDDED SUB",
+    "icon": "sub-emb",
+    "tier": "graphite",
+    "animated": false
+  },
+  "sub-ext": {
+    "label": "EXT SUB",
+    "icon": "sub-ext",
+    "tier": "graphite",
+    "animated": false
+  },
+  "codec-vvc-12": {
+    "label": "VVC 12BIT",
+    "icon": "c-vvc",
+    "tier": "graphite",
+    "animated": true
+  },
+  "codec-vvc-10": {
+    "label": "VVC 10BIT",
+    "icon": "c-vvc",
+    "tier": "graphite",
+    "animated": true
+  },
+  "codec-vvc-8": {
+    "label": "VVC 8BIT",
+    "icon": "c-vvc",
+    "tier": "graphite",
+    "animated": true
+  },
+  "codec-vvc-any": {
+    "label": "VVC",
+    "icon": "c-vvc",
+    "tier": "graphite",
+    "animated": false
+  },
+  "codec-av1-12": {
+    "label": "AV1 12BIT",
+    "icon": "c-av1",
+    "tier": "graphite",
+    "animated": true
+  },
+  "codec-av1-10": {
+    "label": "AV1 10BIT",
+    "icon": "c-av1",
+    "tier": "graphite",
+    "animated": true
+  },
+  "codec-av1-8": {
+    "label": "AV1 8BIT",
+    "icon": "c-av1",
+    "tier": "graphite",
+    "animated": true
+  },
+  "codec-av1-any": {
+    "label": "AV1",
+    "icon": "c-av1",
+    "tier": "graphite",
+    "animated": false
+  },
+  "codec-hevc-12": {
+    "label": "HEVC 12BIT",
+    "icon": "c-hevc",
+    "tier": "graphite",
+    "animated": true
+  },
+  "codec-hevc-10": {
+    "label": "HEVC 10BIT",
+    "icon": "c-hevc",
+    "tier": "graphite",
+    "animated": true
+  },
+  "codec-hevc-8": {
+    "label": "HEVC 8BIT",
+    "icon": "c-hevc",
+    "tier": "graphite",
+    "animated": true
+  },
+  "codec-hevc-any": {
+    "label": "HEVC",
+    "icon": "c-hevc",
+    "tier": "graphite",
+    "animated": false
+  },
+  "codec-vp9-12": {
+    "label": "VP9 12BIT",
+    "icon": "vc-vp9",
+    "tier": "graphite",
+    "animated": true
+  },
+  "codec-vp9-10": {
+    "label": "VP9 10BIT",
+    "icon": "vc-vp9",
+    "tier": "graphite",
+    "animated": true
+  },
+  "codec-vp9-8": {
+    "label": "VP9 8BIT",
+    "icon": "vc-vp9",
+    "tier": "graphite",
+    "animated": true
+  },
+  "codec-vp9-any": {
+    "label": "VP9",
+    "icon": "vc-vp9",
+    "tier": "graphite",
+    "animated": false
+  },
+  "codec-avc-12": {
+    "label": "AVC 12BIT",
+    "icon": "c-avc",
+    "tier": "graphite",
+    "animated": true
+  },
+  "codec-avc-10": {
+    "label": "AVC 10BIT",
+    "icon": "c-avc",
+    "tier": "graphite",
+    "animated": true
+  },
+  "codec-avc-8": {
+    "label": "AVC 8BIT",
+    "icon": "c-avc",
+    "tier": "graphite",
+    "animated": true
+  },
+  "codec-avc-any": {
+    "label": "AVC",
+    "icon": "c-avc",
+    "tier": "graphite",
+    "animated": false
+  },
+  "codec-any-12": {
+    "label": "12BIT",
+    "icon": "bd-12",
+    "tier": "graphite",
+    "animated": false
+  },
+  "codec-any-10": {
+    "label": "10BIT",
+    "icon": "bd-10",
+    "tier": "graphite",
+    "animated": false
+  },
+  "codec-any-8": {
+    "label": "8BIT",
+    "icon": "bd-8",
+    "tier": "graphite",
+    "animated": false
+  },
+  "detail-imax-e": {
+    "label": "IMAX ENHANCED",
+    "icon": "v-imaxe",
+    "tier": "graphite",
+    "animated": false
+  },
+  "detail-imax": {
+    "label": "IMAX",
+    "icon": "v-imax",
+    "tier": "graphite",
+    "animated": false
+  },
+  "detail-director": {
+    "label": "DIRECTOR CUT",
+    "icon": "m-director",
+    "tier": "graphite",
+    "animated": false
+  },
+  "detail-criterion": {
+    "label": "CRITERION",
+    "icon": "ed-cc",
+    "tier": "graphite",
+    "animated": false
+  },
+  "detail-3d": {
+    "label": "3D",
+    "icon": "m-3d",
+    "tier": "graphite",
+    "animated": false
+  },
+  "detail-uncut": {
+    "label": "UNCUT",
+    "icon": "m-uncut",
+    "tier": "graphite",
+    "animated": false
+  },
+  "detail-complete": {
+    "label": "COMPLETE",
+    "icon": "m-complete",
+    "tier": "graphite",
+    "animated": false
+  },
+  "detail-mkv": {
+    "label": "MKV",
+    "icon": "m-mkv",
+    "tier": "graphite",
+    "animated": false
+  },
+  "detail-mp4": {
+    "label": "MP4",
+    "icon": "m-mp4",
+    "tier": "graphite",
+    "animated": false
+  },
+  "fps-120": {
+    "label": "120 FPS",
+    "icon": "fps-120",
+    "tier": "graphite",
+    "animated": false
+  },
+  "fps-60": {
+    "label": "60 FPS",
+    "icon": "fps-60",
+    "tier": "graphite",
+    "animated": false
+  },
+  "m-hfr": {
+    "label": "HFR",
+    "icon": "m-hfr",
+    "tier": "graphite",
+    "animated": false
+  },
+  "br-uhigh": {
+    "label": "ULTRA BITRATE",
+    "icon": "br-uhigh",
+    "tier": "graphite",
+    "animated": false
+  },
+  "s-highbit": {
+    "label": "HIGH BITRATE",
+    "icon": "s-highbit",
+    "tier": "graphite",
+    "animated": false
+  },
+  "br-mid": {
+    "label": "MID BITRATE",
+    "icon": "br-mid",
+    "tier": "graphite",
+    "animated": false
+  },
+  "br-low": {
+    "label": "LOW BITRATE",
+    "icon": "br-low",
+    "tier": "graphite",
+    "animated": false
+  }
+}

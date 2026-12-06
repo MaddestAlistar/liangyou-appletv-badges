@@ -1,0 +1,212 @@
+[
+  {
+    "input": "2160p HDR10 DTS-HD MA 5.1 HEVC",
+    "hits": [
+      [
+        "picture",
+        "4K HDR10"
+      ],
+      [
+        "audio",
+        "DTS-HD MA 5.1"
+      ],
+      [
+        "details",
+        "HEVC"
+      ]
+    ],
+    "dup": []
+  },
+  {
+    "input": "2160p Dolby Vision Atmos TrueHD 7.1 REMUX HEVC 10bit",
+    "hits": [
+      [
+        "picture",
+        "4K DV + ATMOS"
+      ],
+      [
+        "source",
+        "REMUX"
+      ],
+      [
+        "audio",
+        "7.1"
+      ],
+      [
+        "details",
+        "HEVC 10BIT"
+      ]
+    ],
+    "dup": []
+  },
+  {
+    "input": "1080p WEB-DL AVC AAC 2.0",
+    "hits": [
+      [
+        "picture",
+        "1080P"
+      ],
+      [
+        "source",
+        "WEB-DL"
+      ],
+      [
+        "audio",
+        "AAC 2.0"
+      ],
+      [
+        "details",
+        "AVC"
+      ]
+    ],
+    "dup": []
+  },
+  {
+    "input": "4K HDR10+ WEB-DL HEVC 10bit English audio 简中 英字",
+    "hits": [
+      [
+        "picture",
+        "4K HDR10+"
+      ],
+      [
+        "source",
+        "WEB-DL"
+      ],
+      [
+        "language",
+        "EN"
+      ],
+      [
+        "spare",
+        "中英字幕"
+      ],
+      [
+        "details",
+        "HEVC 10BIT"
+      ]
+    ],
+    "dup": []
+  },
+  {
+    "input": "4K HDR10 REMUX DTS-HD MA 5.1 HEVC",
+    "hits": [
+      [
+        "picture",
+        "4K HDR10"
+      ],
+      [
+        "source",
+        "REMUX"
+      ],
+      [
+        "audio",
+        "DTS-HD MA 5.1"
+      ],
+      [
+        "details",
+        "HEVC"
+      ]
+    ],
+    "dup": []
+  },
+  {
+    "input": "HEVC",
+    "hits": [
+      [
+        "details",
+        "HEVC"
+      ]
+    ],
+    "dup": []
+  },
+  {
+    "input": "4K",
+    "hits": [
+      [
+        "picture",
+        "4K"
+      ]
+    ],
+    "dup": []
+  },
+  {
+    "input": "Dolby Vision",
+    "hits": [
+      [
+        "picture",
+        "DV"
+      ]
+    ],
+    "dup": []
+  },
+  {
+    "input": "Atmos",
+    "hits": [
+      [
+        "audio",
+        "ATMOS"
+      ]
+    ],
+    "dup": []
+  },
+  {
+    "input": "2160p HDR10 60fps 高码率",
+    "hits": [
+      [
+        "picture",
+        "4K HDR10"
+      ],
+      [
+        "stack",
+        "60FPS"
+      ]
+    ],
+    "dup": []
+  },
+  {
+    "input": "Netflix 2160p HDR10 WEB-DL",
+    "hits": [
+      [
+        "picture",
+        "4K HDR10"
+      ],
+      [
+        "source",
+        "WEB-DL"
+      ]
+    ],
+    "dup": []
+  },
+  {
+    "input": "1080p English audio 简中",
+    "hits": [
+      [
+        "picture",
+        "1080P"
+      ],
+      [
+        "language",
+        "EN"
+      ],
+      [
+        "spare",
+        "简中"
+      ]
+    ],
+    "dup": []
+  },
+  {
+    "input": "4K DV P7 Atmos 7.1",
+    "hits": [
+      [
+        "picture",
+        "4K DV P7 + ATMOS"
+      ],
+      [
+        "audio",
+        "7.1"
+      ]
+    ],
+    "dup": []
+  }
+]
