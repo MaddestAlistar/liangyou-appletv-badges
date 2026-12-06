@@ -1,37 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="312" height="80" viewBox="0 0 312 80"><title>8K DV P7</title><defs><linearGradient id="v13bg" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#57432a"/><stop offset=".44" stop-color="#30271b"/><stop offset="1" stop-color="#15171b"/></linearGradient><linearGradient id="v13rim" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#ffebbb"/><stop offset=".42" stop-color="#d4af5f"/><stop offset="1" stop-color="#ffebbb"/></linearGradient><linearGradient id="v13shine"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#ffebbb" stop-opacity=".42"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="v13clip"><rect x="3" y="3" width="306" height="74" rx="28"/></clipPath></defs><defs><linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a6a2a"/><stop offset=".3" stop-color="#c9a86a"/><stop offset=".5" stop-color="#f0d896"/><stop offset=".7" stop-color="#c9a86a"/><stop offset="1" stop-color="#8a6a2a"/></linearGradient></defs><style>
-.br{animation:br 2.2s ease-in-out infinite}
+<svg xmlns="http://www.w3.org/2000/svg" width="309" height="92" viewBox="0 0 309 92" preserveAspectRatio="xMidYMid meet"><title>8K DV P7</title><defs><linearGradient id="v13bg" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#57432a"/><stop offset=".44" stop-color="#30271b"/><stop offset="1" stop-color="#15171b"/></linearGradient><linearGradient id="v13rim" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#ffebbb"/><stop offset=".42" stop-color="#d4af5f"/><stop offset="1" stop-color="#ffebbb"/></linearGradient><linearGradient id="v13shine"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".35" stop-color="#ffebbb" stop-opacity=".13"/><stop offset=".50" stop-color="#ffebbb" stop-opacity=".66"/><stop offset=".65" stop-color="#ffebbb" stop-opacity=".13"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="v13clip"><rect x="3" y="3" width="303" height="86" rx="31"/></clipPath></defs><defs><linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a6a2a"/><stop offset=".3" stop-color="#c9a86a"/><stop offset=".5" stop-color="#f0d896"/><stop offset=".7" stop-color="#c9a86a"/><stop offset="1" stop-color="#8a6a2a"/></linearGradient></defs><style>
+.br{animation:br 1.55s ease-in-out infinite}
 .fz,.fz *{animation:none!important}
-.a-spin,.src-rot,.dts-rot{transform-box:fill-box;transform-origin:center;animation:gspin 2.2s ease-in-out infinite}
-.rspin{transform-box:fill-box;transform-origin:center;animation:gspin 2.2s ease-in-out infinite}
-.rspin-r{transform-box:fill-box;transform-origin:center;animation:gspinr 2.2s ease-in-out infinite}
-.a-needle{transform-box:fill-box;transform-origin:50% 88%;animation:gneedle 2.2s ease-in-out infinite}
-.gneedle{transform-box:fill-box;transform-origin:0% 100%;animation:gneedle 2.2s ease-in-out infinite}
-.a-eq{transform-box:fill-box;transform-origin:50% 100%;animation:geqb 2.2s ease-in-out infinite}
-.eqbar{transform-box:fill-box;transform-origin:50% 100%;animation:geqb 2.2s ease-in-out infinite}
-.a-wave{stroke-dasharray:5 3;animation:gwave 2.2s linear infinite}
-.cb-wave{animation:gcbWave 2.2s ease-in-out infinite}
-.a-pulse{transform-box:fill-box;transform-origin:center;animation:gpulse 2.2s ease-in-out infinite}
-.cb-pupil,.cb-core,.cb-gem{transform-box:fill-box;transform-origin:center;animation:gpulse 2.2s ease-in-out infinite}
-.pix rect{animation:gpix 2.2s ease-in-out infinite}
-.pxc{animation:gpix 2.2s ease-in-out infinite}
-.hdr-sun{transform-box:fill-box;transform-origin:center;animation:ghdrSun 2.2s ease-in-out infinite}
-.rband{animation:gramp 2.2s ease-in-out infinite}
-.codec-chev{animation:gcodec 2.2s ease-in-out infinite}
-.cb-arc{animation:gcbArc 2.2s ease-in-out infinite}
-.cb-fan{animation:gcbFan 2.2s ease-in-out infinite}
-.rays line{animation:gflick 2.2s ease-in-out infinite}
-.beamf{animation:gflick 2.2s ease-in-out infinite}
-.hdr-ray{animation:gflick 2.2s ease-in-out infinite}
-.cb-bolt{animation:gflick 2.2s ease-in-out infinite}
-.cb-spark{transform-box:fill-box;transform-origin:center;animation:gcbSpark 2.2s ease-in-out infinite}
-.flag{transform-box:fill-box;transform-origin:center;animation:gflag 2.2s ease-in-out infinite}
-@keyframes br{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-3px) scale(1.03)}}
-@keyframes gspin{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
-@keyframes gspinr{0%,100%{transform:rotate(6deg)}50%{transform:rotate(-6deg)}}
+.a-spin,.src-rot,.dts-rot{transform-box:fill-box;transform-origin:center;animation:gspin 1.55s ease-in-out infinite}
+.rspin{transform-box:fill-box;transform-origin:center;animation:gspin 1.55s ease-in-out infinite}
+.rspin-r{transform-box:fill-box;transform-origin:center;animation:gspinr 1.55s ease-in-out infinite}
+.a-needle{transform-box:fill-box;transform-origin:50% 88%;animation:gneedle 1.55s ease-in-out infinite}
+.gneedle{transform-box:fill-box;transform-origin:0% 100%;animation:gneedle 1.55s ease-in-out infinite}
+.a-eq{transform-box:fill-box;transform-origin:50% 100%;animation:geqb 1.55s ease-in-out infinite}
+.eqbar{transform-box:fill-box;transform-origin:50% 100%;animation:geqb 1.55s ease-in-out infinite}
+.a-wave{stroke-dasharray:5 3;animation:gwave 1.55s linear infinite}
+.cb-wave{animation:gcbWave 1.55s ease-in-out infinite}
+.a-pulse{transform-box:fill-box;transform-origin:center;animation:gpulse 1.55s ease-in-out infinite}
+.cb-pupil,.cb-core,.cb-gem{transform-box:fill-box;transform-origin:center;animation:gpulse 1.55s ease-in-out infinite}
+.pix rect{animation:gpix 1.55s ease-in-out infinite}
+.pxc{animation:gpix 1.55s ease-in-out infinite}
+.hdr-sun{transform-box:fill-box;transform-origin:center;animation:ghdrSun 1.55s ease-in-out infinite}
+.rband{animation:gramp 1.55s ease-in-out infinite}
+.codec-chev{animation:gcodec 1.55s ease-in-out infinite}
+.cb-arc{animation:gcbArc 1.55s ease-in-out infinite}
+.cb-fan{animation:gcbFan 1.55s ease-in-out infinite}
+.rays line{animation:gflick 1.55s ease-in-out infinite}
+.beamf{animation:gflick 1.55s ease-in-out infinite}
+.hdr-ray{animation:gflick 1.55s ease-in-out infinite}
+.cb-bolt{animation:gflick 1.55s ease-in-out infinite}
+.cb-spark{transform-box:fill-box;transform-origin:center;animation:gcbSpark 1.55s ease-in-out infinite}
+.flag{transform-box:fill-box;transform-origin:center;animation:gflag 1.55s ease-in-out infinite}
+@keyframes br{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-4px) scale(1.07)}}
+@keyframes gspin{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}
+@keyframes gspinr{0%,100%{transform:rotate(9deg)}50%{transform:rotate(-9deg)}}
 @keyframes gneedle{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(10deg)}}
-@keyframes geqb{0%,100%{transform:scaleY(.72)}50%{transform:scaleY(1)}}
+@keyframes geqb{0%,100%{transform:scaleY(.58)}50%{transform:scaleY(1)}}
 @keyframes gwave{to{stroke-dashoffset:-16}}
-@keyframes gpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes gpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.11)}}
 @keyframes gpix{0%,100%{opacity:.4}50%{opacity:1}}
 @keyframes gflick{0%,100%{opacity:.4}50%{opacity:1}}
 @keyframes gcbArc{0%,100%{opacity:.2}50%{opacity:1}}
@@ -40,6 +40,6 @@
 @keyframes gcbFan{0%,100%{opacity:.4}50%{opacity:1}}
 @keyframes gramp{0%,100%{opacity:1}50%{opacity:.22}}
 @keyframes ghdrSun{0%,100%{transform:translateY(1.1px)}50%{transform:translateY(-1.5px)}}
-@keyframes gcodec{0%,100%{transform:translateX(0)}50%{transform:translateX(1.1px)}}
+@keyframes gcodec{0%,100%{transform:translateX(0)}50%{transform:translateX(1.8px)}}
 @keyframes gflag{0%,100%{transform:rotate(-2.8deg) scale(1)}50%{transform:rotate(2.8deg) scale(1.1)}}
-</style><rect x="1.7" y="1.7" width="308.6" height="76.6" rx="30" fill="url(#v13bg)" stroke="url(#v13rim)" stroke-width="3.5"/><rect x="5" y="5" width="302" height="70" rx="26" fill="none" stroke="#ffebbb" stroke-opacity=".23" stroke-width="1.3"/><path d="M28 6H284" stroke="#ffebbb" stroke-opacity=".45" stroke-width="1.4" stroke-linecap="round"/><g clip-path="url(#v13clip)"><g transform="translate(-95 0)"><animateTransform attributeName="transform" type="translate" values="-95 0;-95 0;407 0;407 0" keyTimes="0;.015;.52;1" dur="1.25s" repeatCount="indefinite"/><path d="M0 0H90L35 80H-55Z" fill="url(#v13shine)"/></g></g><svg x="12" y="17" width="46" height="46" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" ><path d="M3.8 4.2h5.4a6.9 6.9 0 0 1 0 13.8H3.8z" fill="#d4af5f" fill-opacity=".18" stroke="#d4af5f" stroke-width="1.5"></path><path d="M20.2 4.2h-5.4a6.9 6.9 0 0 0 0 13.8h5.4z" fill="#d4af5f" stroke="none"></path><path d="M6.2 7.9v6.4h2.8a3.2 3.2 0 0 0 0-6.4zM17.8 7.9v6.4H15a3.2 3.2 0 0 1 0-6.4z" fill="#ffffff" fill-opacity=".92" stroke="none"></path><circle class="a-pulse" cx="5.2" cy="21.2" r="1.15" fill="#d4af5f" fill-opacity="1" stroke="none"></circle><circle class="a-pulse" cx="8.6" cy="21.2" r="1.15" fill="#d4af5f" fill-opacity="1" stroke="none"></circle><circle class="a-pulse" cx="12" cy="21.2" r="1.15" fill="#d4af5f" fill-opacity="1" stroke="none"></circle><circle class="a-pulse" cx="15.399999999999999" cy="21.2" r="1.15" fill="#d4af5f" fill-opacity="1" stroke="none"></circle><circle class="a-pulse" cx="18.8" cy="21.2" r="1.15" fill="#d4af5f" fill-opacity="1" stroke="none"></circle><path d="M21.2.8l.6 1.5 1.5.6-1.5.6-.6 1.5-.6-1.5-1.5-.6 1.5-.6z" fill="#f2cd6e" stroke="none"></path></svg><g fill="#ffe6ad" fill-rule="evenodd" stroke="#ffe6ad" stroke-width=".12" stroke-linejoin="round"><path d="M7 -18Q13 -18 13 -13Q13 -10 10 -9Q13 -8 13 -5Q13 0 7 0Q1 0 1 -5Q1 -8 4 -9Q1 -10 1 -13Q1 -18 7 -18ZM7 -15Q4 -15 4 -13Q4 -11 7 -11Q10 -11 10 -13Q10 -15 7 -15ZM7 -8Q4 -8 4 -5Q4 -3 7 -3Q10 -3 10 -5Q10 -8 7 -8Z" transform="translate(65.00 56) scale(1.85)"/><path d="M2 -18H5V-10L12 -18H16L9 -9L17 0H13L5 -8V0H2Z" transform="translate(97.85 56) scale(1.85)"/><path d="M2 -18H9Q17 -18 17 -9Q17 0 9 0H2ZM5 -15V-3H9Q14 -3 14 -9Q14 -15 9 -15Z" transform="translate(148.75 56) scale(1.85)"/><path d="M0 -18H4L8.5 -4L13 -18H17L10 0H7Z" transform="translate(181.60 56) scale(1.85)"/><path d="M2 -18H8Q15 -18 15 -12Q15 -6 8 -6H5V0H2ZM5 -15V-9H8Q12 -9 12 -12Q12 -15 8 -15Z" transform="translate(232.50 56) scale(1.85)"/><path d="M1 -18H13V-15L6 0H2L9 -15H1Z" transform="translate(265.35 56) scale(1.85)"/></g></svg>
+</style><rect x="1.8" y="1.8" width="305.4" height="88.4" rx="33" fill="url(#v13bg)" stroke="url(#v13rim)" stroke-width="3.6"/><rect x="5" y="5" width="299" height="82" rx="29" fill="none" stroke="#ffebbb" stroke-opacity=".32" stroke-width="1.4"/><path d="M29 6H280" stroke="#ffebbb" stroke-opacity=".62" stroke-width="1.6" stroke-linecap="round"/><g transform="translate(41 46)"><g><animateTransform attributeName="transform" type="scale" values="1;1.065;1" dur="1.55s" repeatCount="indefinite"/><g transform="translate(-41 -46)"><svg x="9" y="14" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" ><path d="M3.8 4.2h5.4a6.9 6.9 0 0 1 0 13.8H3.8z" fill="#d4af5f" fill-opacity=".18" stroke="#d4af5f" stroke-width="1.5"></path><path d="M20.2 4.2h-5.4a6.9 6.9 0 0 0 0 13.8h5.4z" fill="#d4af5f" stroke="none"></path><path d="M6.2 7.9v6.4h2.8a3.2 3.2 0 0 0 0-6.4zM17.8 7.9v6.4H15a3.2 3.2 0 0 1 0-6.4z" fill="#ffffff" fill-opacity=".92" stroke="none"></path><circle class="a-pulse" cx="5.2" cy="21.2" r="1.15" fill="#d4af5f" fill-opacity="1" stroke="none"></circle><circle class="a-pulse" cx="8.6" cy="21.2" r="1.15" fill="#d4af5f" fill-opacity="1" stroke="none"></circle><circle class="a-pulse" cx="12" cy="21.2" r="1.15" fill="#d4af5f" fill-opacity="1" stroke="none"></circle><circle class="a-pulse" cx="15.399999999999999" cy="21.2" r="1.15" fill="#d4af5f" fill-opacity="1" stroke="none"></circle><circle class="a-pulse" cx="18.8" cy="21.2" r="1.15" fill="#d4af5f" fill-opacity="1" stroke="none"></circle><path d="M21.2.8l.6 1.5 1.5.6-1.5.6-.6 1.5-.6-1.5-1.5-.6 1.5-.6z" fill="#f2cd6e" stroke="none"></path></svg></g></g></g><g fill="#ffe6ad" fill-rule="evenodd" stroke="#ffe6ad" stroke-width=".23" stroke-linejoin="round"><path d="M7 -18Q13 -18 13 -13Q13 -10 10 -9Q13 -8 13 -5Q13 0 7 0Q1 0 1 -5Q1 -8 4 -9Q1 -10 1 -13Q1 -18 7 -18ZM7 -15Q4 -15 4 -13Q4 -11 7 -11Q10 -11 10 -13Q10 -15 7 -15ZM7 -8Q4 -8 4 -5Q4 -3 7 -3Q10 -3 10 -5Q10 -8 7 -8Z" transform="translate(78.00 68) scale(1.75 2.42)"/><path d="M2 -18H5V-10L12 -18H16L9 -9L17 0H13L5 -8V0H2Z" transform="translate(109.00 68) scale(1.75 2.42)"/><path d="M2 -18H9Q17 -18 17 -9Q17 0 9 0H2ZM5 -15V-3H9Q14 -3 14 -9Q14 -15 9 -15Z" transform="translate(157.00 68) scale(1.75 2.42)"/><path d="M0 -18H4L8.5 -4L13 -18H17L10 0H7Z" transform="translate(188.00 68) scale(1.75 2.42)"/><path d="M2 -18H8Q15 -18 15 -12Q15 -6 8 -6H5V0H2ZM5 -15V-9H8Q12 -9 12 -12Q12 -15 8 -15Z" transform="translate(236.00 68) scale(1.75 2.42)"/><path d="M1 -18H13V-15L6 0H2L9 -15H1Z" transform="translate(267.00 68) scale(1.75 2.42)"/></g><g clip-path="url(#v13clip)" pointer-events="none"><g transform="translate(-125 0)"><animateTransform attributeName="transform" type="translate" values="-125 0;434 0;434 0" keyTimes="0;.62;1" dur="0.95s" repeatCount="indefinite"/><path d="M0 0H125L76 92H-49Z" fill="url(#v13shine)"/></g></g></svg>
