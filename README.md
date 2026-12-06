@@ -1,6 +1,6 @@
-# LiangYou Fusion V3 · Signature Glass
+# LiangYou Fusion V4 · Exclusive Dolby
 
-258 matching rules. 184 redesigned picture, audio, codec, dubbing and subtitle badges. 47 premium SVGs with a 5.6 second clipped SMIL sweep; static fallback included. Subtitle fallback uses spare group when no dubbing/subtitle fusion matches. Requires filename or available metadata; does not inspect tracks. Existing versions unchanged.
+One match per group per shared input, compact factored exclusion predicates. Dolby Vision + Atmos fuse only when both present, with resolution/profile variants; channel count can appear separately. Existing sweep and static alternatives retained. Results depend on client using identical input for each rule.
 
-Animated: https://raw.githubusercontent.com/MaddestAlistar/liangyou-appletv-badges/fusion-v3/badges.json
-Static: https://raw.githubusercontent.com/MaddestAlistar/liangyou-appletv-badges/fusion-v3/badges-static.json
+Animated: https://raw.githubusercontent.com/MaddestAlistar/liangyou-appletv-badges/fusion-v4/badges.json
+Static: https://raw.githubusercontent.com/MaddestAlistar/liangyou-appletv-badges/fusion-v4/badges-static.json
